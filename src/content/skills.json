@@ -1,0 +1,11 @@
+[
+  { "id": "python", "name": { "es": "Python", "en": "Python" }, "state": "arraigado", "order": 1 },
+  { "id": "sql", "name": { "es": "SQL", "en": "SQL" }, "state": "arraigado", "order": 2 },
+  { "id": "pandas", "name": { "es": "Pandas", "en": "Pandas" }, "state": "arraigado", "order": 3 },
+  { "id": "excel", "name": { "es": "Excel", "en": "Excel" }, "state": "arraigado", "order": 4 },
+  { "id": "estadistica", "name": { "es": "Estadística", "en": "Statistics" }, "state": "arraigado", "order": 5 },
+  { "id": "git", "name": { "es": "Git y GitHub", "en": "Git & GitHub" }, "state": "arraigado", "order": 6 },
+  { "id": "ml", "name": { "es": "Machine learning", "en": "Machine learning" }, "state": "creciendo", "order": 7 },
+  { "id": "powerbi", "name": { "es": "Power BI", "en": "Power BI" }, "state": "creciendo", "order": 8 },
+  { "id": "llms", "name": { "es": "LLMs y RAG", "en": "LLMs & RAG" }, "state": "siguiente", "order": 9 }
+]

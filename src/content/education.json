@@ -1,0 +1,15 @@
+[
+  {
+    "id": "uniminuto",
+    "title": { "es": "Ingeniería de Sistemas", "en": "Systems Engineering" },
+    "detail": { "es": "UNIMINUTO · en curso · con materias de redes", "en": "UNIMINUTO · in progress · includes networking courses" },
+    "inProgress": true,
+    "order": 1
+  },
+  {
+    "id": "etitc",
+    "title": { "es": "Bachiller Técnico en Sistemas", "en": "Technical High School Diploma in Computing" },
+    "detail": { "es": "ETITC · Java, C++, SQL y desarrollo web", "en": "ETITC · Java, C++, SQL and web development" },
+    "order": 2
+  }
+]

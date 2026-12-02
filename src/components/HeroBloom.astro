@@ -1,0 +1,262 @@
+---
+import { ui, routes, projectColors, type Lang } from '../i18n/ui';
+import type { CollectionEntry } from 'astro:content';
+import plant from '../assets/sotobosque/u-hero.svg?url';
+import StatusPanel from './StatusPanel.astro';
+
+interface Props {
+  lang: Lang;
+  projects: CollectionEntry<'projects'>[];
+}
+const { lang, projects } = Astro.props;
+const t = ui[lang];
+const r = routes[lang];
+
+// Centro de cada flor en la planta (viewBox 760 × 760 de u-hero.svg) y la forma de su gráfico.
+const spots: Record<string, { x: number; y: number; shape: string }> = {
+  'E-01': { x: 250 / 760, y: 182 / 760, shape: 'bars' },
+  'E-02': { x: 470 / 760, y: 122 / 760, shape: 'spikes' },
+  'E-03': { x: 560 / 760, y: 280 / 760, shape: 'scatter' },
+  'E-04': { x: 300 / 760, y: 324 / 760, shape: 'cohort' },
+};
+const flowers = projects
+  .filter((p) => spots[p.data.code])
+  .map((p) => {
+    const s = spots[p.data.code];
+    const live = p.data.status !== 'semilla';
+    return {
+      code: p.data.code,
+      title: p.data.title,
+      meta: `${p.data.code} · ${p.data.tag} · ${t.hero.illustrative}`,
+      href: live ? r.project(p.data.path) : '#proyectos',
+      rgb: projectColors[p.data.color].rgb,
+      ...s,
+    };
+  });
+---
+
+<section id="inicio" class="hero">
+  <div class="copy">
+    <h1>{t.hero.h1a}<em>{t.hero.h1em}</em>{t.hero.h1b}</h1>
+    <p class="role">{t.roleLine}</p>
+    <p class="lede">{t.hero.lede}</p>
+    <div class="ctas">
+      <a class="pill pill-pri" href="#proyectos"
+        >{t.hero.ctaProjects}<svg width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"
+          ><path d="M2 18C10 18 14 14 16 8M16 8l4-5M16 8l7-1M20 12l6 1"></path><circle cx="20" cy="3" r="1.4" fill="currentColor"></circle><circle
+            cx="23"
+            cy="7"
+            r="1.4"
+            fill="currentColor"></circle><circle cx="26" cy="13" r="1.4" fill="currentColor"></circle></svg
+        ></a
+      >
+      <a class="pill pill-sec" href={r.cv} download>{t.hero.ctaCv}</a>
+      <a class="write" href="#contacto">{t.hero.ctaWrite}</a>
+    </div>
+  </div>
+
+  <div class="field" data-hero-field>
+    <img src={plant} alt={t.hero.plantAlt} width="760" height="760" fetchpriority="high" decoding="async" />
+    <canvas aria-hidden="true"></canvas>
+    {
+      flowers.map((f) => (
+        <a
+          class="flower"
+          href={f.href}
+          data-flower
+          data-x={f.x}
+          data-y={f.y}
+          data-shape={f.shape}
+          data-rgb={f.rgb}
+          data-title={f.title}
+          data-meta={f.meta}
+          style={`left:${(f.x * 100).toFixed(2)}%;top:${(f.y * 100).toFixed(2)}%`}
+          aria-label={`${f.title}. ${f.meta}`}
+        />
+      ))
+    }
+    <div class="tip" data-tip aria-hidden="true">
+      <p class="tip-title" data-tip-title></p>
+      <p class="tip-text" data-tip-text></p>
+    </div>
+    <p class="hint">{t.hero.hint}</p>
+  </div>
+
+  <StatusPanel lang={lang} />
+</section>
+
+<script>
+  import { startHero } from '../scripts/hero';
+  const root = document.querySelector<HTMLElement>('[data-hero-field]');
+  if (root) startHero(root);
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+    align-items: center;
+    gap: 24px;
+    padding: 56px 48px 40px;
+    max-width: 1260px;
+    box-sizing: border-box;
+  }
+  .copy {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    position: relative;
+    z-index: 2;
+  }
+  h1 {
+    margin: 0;
+    font: 100 clamp(54px, 7vw, 96px) / 0.95 var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--color-bloom);
+  }
+  h1 em {
+    font-style: normal;
+    font-weight: 300;
+    color: var(--color-spore-cyan-text);
+  }
+  .role {
+    margin: 0;
+    font: 400 15px var(--font-sans);
+    letter-spacing: 0.08em;
+    color: var(--color-ink);
+  }
+  .lede {
+    margin: 0;
+    max-width: 46ch;
+    font: 300 19px/1.7 var(--font-sans);
+    color: var(--color-ink-2);
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+  .write {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 6px;
+    font: 300 16px var(--font-sans);
+  }
+  .field {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    justify-self: center;
+  }
+  /* Con el panel Estado flotando arriba a la derecha, la planta baja para que ninguna flor quede debajo. */
+  @media (min-width: 1280px) {
+    .field {
+      margin-top: 250px;
+    }
+  }
+  .field img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .field canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+  .flower {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
+    border-radius: 50%;
+  }
+  .tip {
+    position: absolute;
+    left: 50%;
+    bottom: 44px;
+    width: max-content;
+    max-width: min(320px, 90%);
+    translate: -50% 0;
+    text-align: center;
+    padding: 12px 16px;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    background: rgba(11, 12, 15, 0.86);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 0.35s var(--ease-out-soft),
+      transform 0.45s var(--ease-out-soft);
+  }
+  .tip[data-show] {
+    opacity: 1;
+    transform: none;
+  }
+  .tip-title {
+    margin: 0;
+    font: 300 20px/1.15 var(--font-display);
+    color: var(--color-bloom);
+  }
+  .tip-text {
+    margin: 6px 0 0;
+    font: 400 11px var(--font-sans);
+    letter-spacing: 0.1em;
+    color: var(--color-ink-3);
+  }
+  .hint {
+    margin: 8px 0 0;
+    text-align: center;
+    font: 300 13px var(--font-sans);
+    color: var(--color-ink-4);
+  }
+  @media (hover: none) {
+    .hint {
+      display: none;
+    }
+  }
+  @media (max-width: 767px) {
+    .hero {
+      padding: 8px 20px 0;
+      gap: 18px;
+    }
+    .field {
+      order: -1;
+    }
+    h1 {
+      font-size: 50px;
+      line-height: 0.98;
+    }
+    .copy {
+      gap: 18px;
+    }
+    .lede {
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .ctas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .ctas .pill-pri {
+      grid-column: 1 / -1;
+      min-height: 52px;
+    }
+    .write {
+      justify-content: center;
+      min-height: 50px;
+      border: 1px solid var(--color-line-strong);
+      border-radius: 999px;
+      color: var(--color-ink-2);
+      text-decoration: none;
+    }
+  }
+</style>

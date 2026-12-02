@@ -1,0 +1,107 @@
+---
+import { ui, routes, SITE, type Lang } from '../i18n/ui';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang].contact;
+const formName = 'contacto';
+---
+
+<section id="contacto" class="wrap grid">
+  <div class="intro">
+    <h2>{t.h2a}<em>{t.h2em}</em>{t.h2b}</h2>
+    <p>{t.text}</p>
+    <nav aria-label={t.direct}>
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a href={SITE.linkedin} rel="me">LinkedIn</a>
+      <a href={SITE.github} rel="me">GitHub</a>
+    </nav>
+  </div>
+  <form name={formName} method="POST" action={routes[lang].thanks} data-netlify="true" netlify-honeypot="sitio-web">
+    <input type="hidden" name="form-name" value={formName} />
+    <input type="hidden" name="idioma" value={lang} />
+    <p class="hp" aria-hidden="true">
+      <label>{t.honeypot}<input name="sitio-web" tabindex="-1" autocomplete="off" /></label>
+    </p>
+    <label class="label"
+      >{t.name}<input class="input" type="text" name="nombre" placeholder={t.namePh} autocomplete="name" required /></label
+    >
+    <label class="label"
+      >{t.email}<input class="input" type="email" name="correo" placeholder={t.emailPh} autocomplete="email" required /></label
+    >
+    <label class="label">{t.message}<textarea class="input" name="mensaje" rows="5" placeholder={t.messagePh} required></textarea></label>
+    <button type="submit" class="pill pill-pri">{t.send}</button>
+  </form>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+    gap: 56px;
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  h2 {
+    margin: 0;
+    font: 100 clamp(52px, 6vw, 96px) / 0.95 var(--font-display);
+    color: var(--color-bloom);
+  }
+  h2 em {
+    font-style: normal;
+    font-weight: 300;
+    color: var(--color-root);
+  }
+  .intro p {
+    margin: 0;
+    max-width: 44ch;
+    font: 300 18px/1.7 var(--font-sans);
+    color: var(--color-ink-2);
+  }
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font: 300 17px var(--font-sans);
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    align-self: flex-start;
+    overflow-wrap: anywhere;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  form button {
+    align-self: flex-start;
+  }
+  .hp {
+    position: absolute;
+    left: -10000px;
+  }
+  @media (max-width: 767px) {
+    .grid {
+      padding-top: 64px;
+      padding-bottom: 56px;
+      gap: 32px;
+    }
+    h2 {
+      font-size: 46px;
+      line-height: 1;
+    }
+    form button {
+      align-self: stretch;
+      min-height: 52px;
+    }
+  }
+</style>

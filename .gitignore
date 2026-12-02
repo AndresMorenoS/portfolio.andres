@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# notas privadas (bóveda de Obsidian) y artefactos locales de diseño
+PortafolioAndres/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/hook.cache.json

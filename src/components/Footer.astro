@@ -1,21 +1,35 @@
-<footer class="rounded-lg shadow m-4 bg-black/20 backdrop-blur-lg w-full xl:w-[1120px] mx-auto mb-10">
-  <div
-    class="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between"
-  >
-    <span class="text-sm sm:text-center text-yellow-200/90"
-      >© 2025 <a href="https://flowbite.com/" class="hover:underline"
-        >AndresMorenoS</a
-      >. Casi todos los derechos reservados.
-    </span>
-    <ul
-      class="flex flex-wrap items-center mt-3 text-sm font-medium text-white/90 sm:mt-0"
-    >
-      <li>
-        <a href="#sobre-mi" class="hover:underline me-4 md:me-6">Sobre mí</a>
-      </li>
-      <li>
-        <a href="mailto:afmoreno22@outlook.com" class="hover:underline">Contacto</a>
-      </li>
-    </ul>
-  </div>
+---
+import { ui, SITE, type Lang } from '../i18n/ui';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang].footer;
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <span>© {year} Andrés Moreno</span>
+  <span>{t.made} · <a href={SITE.source}>{t.source}</a></span>
 </footer>
+
+<style>
+  footer {
+    width: 100%;
+    max-width: 1260px;
+    box-sizing: border-box;
+    padding: 28px 48px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    border-top: 1px solid var(--color-veil);
+    font: 300 14px var(--font-sans);
+    color: var(--color-ink-4);
+  }
+  @media (max-width: 767px) {
+    footer {
+      padding: 24px 20px 32px;
+    }
+  }
+</style>
