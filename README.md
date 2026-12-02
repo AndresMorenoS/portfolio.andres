@@ -1,35 +1,40 @@
-# Andrés Moreno — Portfolio
+# Andrés Moreno · Portafolio
 
-This is my personal portfolio website built with Astro, React (when needed) and Tailwind CSS.
+Portafolio de Andrés Moreno, **Data Analyst Jr** con trayectoria hacia machine learning. Bogotá, Colombia.
 
-Live demo
-https://andresmorenodev.netlify.app/
+Sitio: https://andresmorenodev.netlify.app
 
-Quick start
-1. Clone
-   git clone https://github.com/AndresMorenoS/portfolio.andres.git
-2. Install
-   npm install
-3. Run locally
-   npm run dev
-4. Build for production
-   npm run build
-   npm run preview
+El diseño es un **sotobosque de datos bioluminiscente**: los datos se encienden donde va la atención. Las flores del hero florecen en el gráfico de su proyecto cuando acercas el cursor, y la barra lateral es una vena que crece con el scroll. Todos los gráficos son bocetos ilustrativos hasta que cada proyecto tenga resultados reales.
 
-Edit content
-- Pages / Home: src/pages/
-- Projects: src/components/Projects.* or src/data/projects.*
-- About / Experience: src/components/AboutMe.* and src/components/Experience.*
-- Images: public/ or src/images/
+## Stack
+- [Astro](https://astro.build) 7, sitio estático, i18n nativo (español en `/`, inglés en `/en`).
+- Tailwind CSS v4 (`@tailwindcss/vite`) con tokens propios en `src/styles/global.css`.
+- Canvas 2D sin frameworks (`src/scripts/`), con pausa fuera de pantalla y `prefers-reduced-motion`.
+- Content Collections para proyectos, habilidades y formación.
+- Netlify (formulario con Netlify Forms).
 
-Deploy
-- Recommended: Vercel or Netlify
-- Build command: npm run build
+## Desarrollo
+```
+npm install
+npm run dev       # http://localhost:4321
+npm run build
+npm run preview
+```
 
-Contact
-- Site: https://andresmorenodev.netlify.app/
-- GitHub: https://github.com/AndresMorenoS
+## Estructura
+```
+src/
+├─ content/          # proyectos (ES/EN), habilidades, formación, cursos
+├─ i18n/ui.ts        # textos de interfaz ES/EN
+├─ components/       # vena, hero, proyectos, ruta, mapa, contacto, caso de estudio…
+├─ scripts/          # canvas: vena, esporas y floración
+├─ pages/            # / , /en , /proyectos/[slug] , /en/projects/[slug]
+└─ styles/global.css
+scripts/             # generadores de SVG, imagen OG, iconos y CV
+docs/                # guías de proyectos, certificaciones y edición de contenido
+```
 
+Para actualizar contenido, ver [docs/como-editar-contenido.md](docs/como-editar-contenido.md).
 
-License
-MIT
+## Licencia
+Código bajo licencia [MIT](LICENSE). Las fotos y los textos personales no están incluidos en la licencia.

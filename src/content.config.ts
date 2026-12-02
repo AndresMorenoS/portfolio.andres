@@ -50,7 +50,7 @@ const skills = defineCollection({
   }),
 });
 
-/** Formación. Sin años ni semestre, por decisión de Andrés. */
+/** Formación (sin fechas). */
 const education = defineCollection({
   loader: file('./src/content/education.json'),
   schema: z.object({
