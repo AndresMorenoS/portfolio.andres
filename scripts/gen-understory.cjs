@@ -55,7 +55,7 @@ thumb('e01', CY, 'bars'); thumb('e02', AM, 'spikes'); thumb('e03', LI, 'scatter'
   const acc = []; for (let i = 0; i < 6; i++) roots(R() * W, H + 10, -Math.PI / 2 + (R() - .5) * .9, 80, 8, acc); for (let i = 0; i < 4; i++) roots(-10, R() * H, (R() - .5) * .8, 80, 7, acc);
   s += rootSvg(acc, RG, 8, .8); s += spores(900, W, H, [CY, LI, '#E6F0FF'], 0);
   const nodes = [['Python', 1, 150, 120, CY], ['Pandas', 1, 290, 215, CY], ['NumPy', 1, 170, 330, CY], ['SQL', 1, 420, 110, CY], ['Excel', 1, 540, 235, CY],
-    ['Estadística', 1, 380, 345, CY], ['Git · GitHub', 1, 650, 120, '#C9D3E6'], ['Java · C++', 1, 620, 360, '#C9D3E6'], ['Power BI', 0, 790, 255, LI], ['Machine learning', 0, 900, 140, LI], ['Redes TCP/IP', 1, 1020, 330, AM], ['LLMs', 0, 1090, 90, PK]];
+    ['Estadística', 1, 380, 345, CY], ['Git · GitHub', 1, 650, 120, '#C9D3E6'], ['Java · C++', 1, 620, 360, '#C9D3E6'], ['Power BI', 0, 790, 255, LI], ['Machine learning', 0, 900, 140, LI], ['Redes', 1, 1020, 330, AM], ['LLMs', 0, 1090, 90, PK]];
   for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) { const a = nodes[i], b = nodes[j]; if (Math.hypot(a[2] - b[2], a[3] - b[3]) < 220) s += `<line x1="${a[2]}" y1="${a[3]}" x2="${b[2]}" y2="${b[3]}" stroke="${a[4]}" stroke-width="1" opacity=".45" ${a[1] && b[1] ? '' : 'stroke-dasharray="3 5"'}/>`; }
   for (const [n, solid, x, y, c] of nodes) {
     s += `<circle cx="${x}" cy="${y}" r="22" fill="${c}" opacity=".10"/>`;

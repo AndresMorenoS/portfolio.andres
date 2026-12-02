@@ -2,7 +2,7 @@
   {
     "id": "uniminuto",
     "title": { "es": "Ingeniería de Sistemas", "en": "Systems Engineering" },
-    "detail": { "es": "UNIMINUTO · en curso · con materias de redes", "en": "UNIMINUTO · in progress · includes networking courses" },
+    "detail": { "es": "UNIMINUTO · en curso", "en": "UNIMINUTO · in progress" },
     "inProgress": true,
     "order": 1
   },

@@ -95,7 +95,7 @@ export const ui = {
       title: 'Mapa de habilidades',
       intro:
         'Nodos llenos: las uso. Nodos punteados: las estoy aprendiendo. Cada nodo llevará a un proyecto o notebook que lo demuestre.',
-      alt: 'Mapa de habilidades como red de raíces. En uso: Python, Pandas, NumPy, SQL, Excel, estadística, Git y GitHub, Java y C++, redes TCP/IP. Aprendiendo: Power BI, machine learning y LLMs.',
+      alt: 'Mapa de habilidades como red de raíces. En uso: Python, Pandas, NumPy, SQL, Excel, estadística, Git y GitHub, Java y C++, redes. Aprendiendo: Power BI, machine learning y LLMs.',
     },
     education: { title: 'Formación', inProgress: 'en curso' },
     about: {
@@ -104,10 +104,10 @@ export const ui = {
       photoAlt: 'Retrato de Andrés Moreno',
     },
     contact: {
-      h2a: '¿Hablamos de ',
-      h2em: 'datos',
-      h2b: '?',
-      text: 'Busco prácticas o un primer rol como analista de datos.',
+      h2a: '¿Buscas un ',
+      h2em: 'analista',
+      h2b: ' de datos junior?',
+      text: 'Estoy buscando prácticas o mi primer rol en análisis de datos. Si tienes preguntas que se responden con SQL, Python o Excel, cuéntame cuáles y te digo cómo las abordaría.',
       direct: 'Contacto directo',
       name: 'Nombre',
       namePh: 'Tu nombre',
@@ -220,7 +220,7 @@ export const ui = {
     map: {
       title: 'Skills map',
       intro: "Filled nodes: I use them. Dotted nodes: I'm learning them. Each node will link to a project or notebook that proves it.",
-      alt: 'Skills map as a root network. In use: Python, Pandas, NumPy, SQL, Excel, statistics, Git and GitHub, Java and C++, TCP/IP networking. Learning: Power BI, machine learning and LLMs.',
+      alt: 'Skills map as a root network. In use: Python, Pandas, NumPy, SQL, Excel, statistics, Git and GitHub, Java and C++, networking. Learning: Power BI, machine learning and LLMs.',
     },
     education: { title: 'Education', inProgress: 'in progress' },
     about: {
@@ -229,10 +229,10 @@ export const ui = {
       photoAlt: 'Portrait of Andrés Moreno',
     },
     contact: {
-      h2a: 'Shall we talk ',
-      h2em: 'data',
+      h2a: 'Hiring a junior data ',
+      h2em: 'analyst',
       h2b: '?',
-      text: "I'm looking for an internship or a first data analyst role.",
+      text: "I'm looking for an internship or my first data analyst role. If you have questions that SQL, Python or Excel can answer, tell me which ones and I'll explain how I'd approach them.",
       direct: 'Direct contact',
       name: 'Name',
       namePh: 'Your name',

@@ -7,13 +7,17 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = ui[lang].map;
+// El SVG trae los rótulos en español; en inglés se traducen los que cambian.
+const labels: Record<string, string> = lang === 'en' ? { Estadística: 'Statistics', Redes: 'Networking' } : {};
+let svg = mapSvg.replace(/aria-label="[^"]*"/, `aria-label="${t.alt}"`);
+for (const [es, en] of Object.entries(labels)) svg = svg.split(`>${es}<`).join(`>${en}<`);
 ---
 
 <section id="habilidades" class="wrap">
   <h2 class="h-section">{t.title}</h2>
   <p class="section-intro intro">{t.intro}</p>
   <div class="frame">
-    <div class="map" set:html={mapSvg.replace(/aria-label="[^"]*"/, `aria-label="${t.alt}"`)} />
+    <div class="map" set:html={svg} />
   </div>
 </section>
 

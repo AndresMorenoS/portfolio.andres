@@ -25,7 +25,7 @@ A data analyst with a systems/networking engineering base: he can analyse data t
 
 ## Capabilities and Constraints
 - Real skills, in measured language ("uses Pandas for exploratory analysis", never "masters Python"):
-  - In use (rooted): Python, Pandas/NumPy, SQL (MySQL, SQLite), Excel (intermediate/advanced), applied statistics, Git and GitHub, Java/C++ (technical school), TCP/IP networking (university coursework).
+  - In use (rooted): Python, Pandas/NumPy, SQL (MySQL, SQLite), Excel (intermediate/advanced), applied statistics, Git and GitHub, Java/C++ (technical school), networking (university coursework).
   - Growing (studying now): machine learning fundamentals, Power BI (learned inside E-01).
   - Next: LLMs and RAG.
 - Languages: Spanish (native), English B2+, German A1.
