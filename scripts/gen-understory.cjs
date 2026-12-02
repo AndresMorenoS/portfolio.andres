@@ -49,6 +49,8 @@ function thumb(name, color, kind, write = true) {
 }
 thumb('e01', CY, 'bars'); thumb('e02', AM, 'spikes'); thumb('e03', LI, 'scatter'); thumb('e04', PK, 'graph', false); // consume la secuencia original (mantiene idénticos mapa y vena)
 { const saved = seed; seed = 404; thumb('e04', PK, 'cohort'); seed = saved; }
+const { SKILL_ICONS: SI } = require('../src/lib/skill-icons.mjs');
+const ICONS = { Python: SI.python, Pandas: SI.pandas, NumPy: SI.numpy, SQL: SI.sql, Excel: SI.excel, 'Estadística': SI.estadistica, 'Git · GitHub': SI.git, 'Java · C++': SI.java, 'Power BI': SI.powerbi, 'Machine learning': SI.ml, Redes: SI.redes, 'LLMs y agentes': SI.llms };
 // 3) growth map: skills network as roots with nodes
 (function map() {
   const W = 1200, H = 440; let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa de habilidades como red de raíces: nodos llenos son habilidades en uso, nodos huecos son habilidades en aprendizaje" style="display:block;width:100%;height:auto">`;
@@ -57,11 +59,17 @@ thumb('e01', CY, 'bars'); thumb('e02', AM, 'spikes'); thumb('e03', LI, 'scatter'
   const nodes = [['Python', 1, 150, 120, CY], ['Pandas', 1, 290, 215, CY], ['NumPy', 1, 170, 330, CY], ['SQL', 1, 420, 110, CY], ['Excel', 1, 540, 235, CY],
     ['Estadística', 1, 380, 345, CY], ['Git · GitHub', 1, 650, 120, '#C9D3E6'], ['Java · C++', 1, 620, 360, '#C9D3E6'], ['Power BI', 0, 790, 255, LI], ['Machine learning', 0, 900, 140, LI], ['Redes', 1, 1020, 330, AM], ['LLMs y agentes', 0, 1090, 90, PK]];
   for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) { const a = nodes[i], b = nodes[j]; if (Math.hypot(a[2] - b[2], a[3] - b[3]) < 220) s += `<line x1="${a[2]}" y1="${a[3]}" x2="${b[2]}" y2="${b[3]}" stroke="${a[4]}" stroke-width="1" opacity=".45" ${a[1] && b[1] ? '' : 'stroke-dasharray="3 5"'}/>`; }
-  for (const [n, solid, x, y, c] of nodes) {
+  // Nodos-estrella: destello + logo (Simple Icons, CC0) o glifo propio, en la tinta del nodo.
+  nodes.forEach(([n, solid, x, y, c], i) => {
+    const icon = ICONS[n];
     s += `<circle cx="${x}" cy="${y}" r="22" fill="${c}" opacity=".10"/>`;
-    s += solid ? `<circle cx="${x}" cy="${y}" r="7" fill="${c}"/>` : `<circle cx="${x}" cy="${y}" r="7" fill="#0B0C0F" stroke="${c}" stroke-width="1.6" stroke-dasharray="2 3"/>`;
-    s += `<text x="${x + 14}" y="${y + 5}" font-family="Sora, sans-serif" font-size="15" fill="#E6EDF7">${n}</text>`;
-  }
+    s += `<g class="star" style="--d:${(-i * 0.9).toFixed(1)}s"><path d="M${x - 34} ${y}H${x + 34}M${x} ${y - 34}V${y + 34}" stroke="${c}" stroke-width=".8" opacity=".55"/><path d="M${x - 13} ${y - 13}L${x + 13} ${y + 13}M${x - 13} ${y + 13}L${x + 13} ${y - 13}" stroke="${c}" stroke-width=".6" opacity=".35"/></g>`;
+    s += `<circle cx="${x}" cy="${y}" r="15" fill="#0B0C0F" opacity=".7"/>`;
+    if (!solid) s += `<circle cx="${x}" cy="${y}" r="18" fill="none" stroke="${c}" stroke-width="1.4" stroke-dasharray="2 3"/>`;
+    const paint = icon.stroke ? `fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"` : `fill="${c}"`;
+    s += `<g class="ico"><g transform="translate(${x - 11} ${y - 11}) scale(${(22 / 24).toFixed(4)})" ${paint} opacity="${solid ? 1 : 0.6}">${icon.svg}</g></g>`;
+    s += `<text x="${x + 24}" y="${y + 5}" font-family="Sora, sans-serif" font-size="15" fill="#E6EDF7">${n}</text>`;
+  });
   s += '</svg>'; fs.writeFileSync(out + '/u-map.svg', s);
 })();
 // 4) vertical vein for the side nav

@@ -38,3 +38,4 @@ Para actualizar contenido, ver [docs/como-editar-contenido.md](docs/como-editar-
 
 ## Licencia
 Código bajo licencia [MIT](LICENSE). Las fotos y los textos personales no están incluidos en la licencia.
+Iconos de herramientas: [Simple Icons](https://simpleicons.org) (CC0). Las marcas pertenecen a sus dueños y solo indican con qué herramientas trabajo.

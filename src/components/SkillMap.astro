@@ -40,9 +40,24 @@ for (const [es, en] of Object.entries(labels)) svg = svg.split(`>${es}<`).join(`
     font-family: var(--font-sans);
   }
   /* El rótulo del extremo derecho crece hacia la izquierda para no salirse. */
-  .map :global(text[x="1104"]) {
+  .map :global(text[x="1114"]) {
     text-anchor: end;
-    transform: translateX(-28px);
+    transform: translateX(-48px);
+  }
+  /* Los destellos de las estrellas titilan despacio y desfasados. */
+  .map :global(.star) {
+    animation: twinkle 5s ease-in-out infinite;
+    animation-delay: var(--d);
+  }
+  @keyframes twinkle {
+    50% {
+      opacity: 0.3;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .map :global(.star) {
+      animation: none;
+    }
   }
   @media (max-width: 767px) {
     .frame {
@@ -54,10 +69,19 @@ for (const [es, en] of Object.entries(labels)) svg = svg.split(`>${es}<`).join(`
       font-size: 34px;
     }
     /* Los rótulos del borde derecho se reubican para no salirse del marco. */
-    .map :global(text[x="914"]),
-    .map :global(text[x="1034"]) {
+    .map :global(text[x="924"]),
+    .map :global(text[x="1044"]) {
       text-anchor: middle;
-      transform: translate(-14px, 40px);
+      transform: translate(-24px, 62px);
+    }
+    /* Los logos crecen con los rótulos para seguir reconociéndose. */
+    .map :global(.ico) {
+      transform-box: fill-box;
+      transform-origin: center;
+      scale: 1.7;
+    }
+    .map :global(text) {
+      translate: 14px 0;
     }
 
   }

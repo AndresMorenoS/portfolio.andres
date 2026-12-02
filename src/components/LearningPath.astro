@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { ui, type Lang } from '../i18n/ui';
+import { skillIconSvg } from '../lib/skill-icons.mjs';
 
 interface Props {
   lang: Lang;
@@ -28,7 +29,7 @@ const t = ui[lang].path;
                     <path d="M8 11V8a4 4 0 0 1 8 0v3" />
                   </svg>
                 ) : (
-                  <span class="core" />
+                  <span class="ico" set:html={skillIconSvg(s.id, 24)} />
                 )}
               </span>
               <strong>{s.data.name[lang]}</strong>
@@ -71,23 +72,25 @@ const t = ui[lang].path;
     place-items: center;
     box-sizing: border-box;
   }
-  .core {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
+  .ico {
+    display: grid;
+    place-items: center;
+    line-height: 0;
   }
   .arraigado .node {
     border: 1.5px solid var(--color-root);
   }
-  .arraigado .core {
-    background: var(--color-root);
+  .arraigado .ico {
+    color: var(--color-root);
+    filter: drop-shadow(0 0 4px rgba(182, 255, 176, 0.45));
   }
   .creciendo .node {
     background: rgba(41, 230, 255, 0.08);
     color: var(--color-spore-cyan-text);
   }
-  .creciendo .core {
-    background: var(--color-spore-cyan-text);
+  .creciendo .ico {
+    color: var(--color-spore-cyan-text);
+    opacity: 0.8;
   }
   .siguiente .node {
     border: 1px solid var(--color-line-strong);
@@ -132,9 +135,9 @@ const t = ui[lang].path;
       width: 32px;
       height: 32px;
     }
-    .core {
-      width: 9px;
-      height: 9px;
+    .ico :global(svg) {
+      width: 16px;
+      height: 16px;
     }
     .node svg {
       width: 14px;
