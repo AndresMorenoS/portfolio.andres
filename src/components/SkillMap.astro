@@ -8,7 +8,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = ui[lang].map;
 // El SVG trae los rótulos en español; en inglés se traducen los que cambian.
-const labels: Record<string, string> = lang === 'en' ? { Estadística: 'Statistics', Redes: 'Networking' } : {};
+const labels: Record<string, string> = lang === 'en' ? { Estadística: 'Statistics', Redes: 'Networking', 'LLMs y agentes': 'LLMs and agents' } : {};
 let svg = mapSvg.replace(/aria-label="[^"]*"/, `aria-label="${t.alt}"`);
 for (const [es, en] of Object.entries(labels)) svg = svg.split(`>${es}<`).join(`>${en}<`);
 ---
@@ -39,6 +39,11 @@ for (const [es, en] of Object.entries(labels)) svg = svg.split(`>${es}<`).join(`
   .map :global(text) {
     font-family: var(--font-sans);
   }
+  /* El rótulo del extremo derecho crece hacia la izquierda para no salirse. */
+  .map :global(text[x="1104"]) {
+    text-anchor: end;
+    transform: translateX(-28px);
+  }
   @media (max-width: 767px) {
     .frame {
       border-radius: 20px;
@@ -54,9 +59,6 @@ for (const [es, en] of Object.entries(labels)) svg = svg.split(`>${es}<`).join(`
       text-anchor: middle;
       transform: translate(-14px, 40px);
     }
-    .map :global(text[x="1104"]) {
-      text-anchor: end;
-      transform: translateX(-28px);
-    }
+
   }
 </style>

@@ -19,7 +19,7 @@ export const ui = {
   es: {
     title: 'Andrés Moreno · Data Analyst Jr',
     description:
-      'Andrés Moreno, Data Analyst Jr en Bogotá. Analizo datos con Python, Pandas, SQL y Excel, y estoy aprendiendo machine learning. Busco prácticas o un primer rol junior.',
+      'Andrés Moreno, Data Analyst Jr en Bogotá. Analizo datos con Python, Pandas, SQL y Excel, y estoy aprendiendo machine learning y a usar agentes de IA para analizar datos. Busco prácticas o un primer rol junior.',
     skip: 'Saltar al contenido',
     role: 'Data Analyst Jr',
     roleLine: 'Data Analyst Jr · SQL · Python · Excel',
@@ -53,8 +53,8 @@ export const ui = {
       h1em: 'iluminan',
       h1b: ' cuando les preguntas.',
       lede:
-        'Soy Andrés Moreno. Analizo datos con Python, Pandas, SQL y Excel, y estoy aprendiendo machine learning. Vengo de las redes, así que entiendo de dónde salen muchos de los datos.',
-      ledeShort: 'Analizo datos con Python, Pandas, SQL y Excel, y estoy aprendiendo machine learning. Vengo de las redes.',
+        'Soy Andrés Moreno. Analizo datos con Python, Pandas, SQL y Excel, y estoy aprendiendo machine learning y a usar agentes de IA para analizar datos. Vengo de las redes, así que entiendo de dónde salen muchos de los datos.',
+      ledeShort: 'Analizo datos con Python, Pandas, SQL y Excel, y estoy aprendiendo machine learning y agentes de IA. Vengo de las redes.',
       ctaProjects: 'Ver proyectos',
       ctaCv: 'Descargar CV',
       ctaWrite: 'Escríbeme',
@@ -95,7 +95,7 @@ export const ui = {
       title: 'Mapa de habilidades',
       intro:
         'Nodos llenos: las uso. Nodos punteados: las estoy aprendiendo. Cada nodo llevará a un proyecto o notebook que lo demuestre.',
-      alt: 'Mapa de habilidades como red de raíces. En uso: Python, Pandas, NumPy, SQL, Excel, estadística, Git y GitHub, Java y C++, redes. Aprendiendo: Power BI, machine learning y LLMs.',
+      alt: 'Mapa de habilidades como red de raíces. En uso: Python, Pandas, NumPy, SQL, Excel, estadística, Git y GitHub, Java y C++, redes. Aprendiendo: Power BI, machine learning, y LLMs y agentes de IA.',
     },
     education: { title: 'Formación', inProgress: 'en curso' },
     about: {
@@ -145,7 +145,7 @@ export const ui = {
   en: {
     title: 'Andrés Moreno · Junior Data Analyst',
     description:
-      'Andrés Moreno, Junior Data Analyst in Bogotá. I analyse data with Python, Pandas, SQL and Excel, and I am learning machine learning. Looking for an internship or a first junior role.',
+      'Andrés Moreno, Junior Data Analyst in Bogotá. I analyse data with Python, Pandas, SQL and Excel, and I am learning machine learning and how to use AI agents to analyse data. Looking for an internship or a first junior role.',
     skip: 'Skip to content',
     role: 'Junior Data Analyst',
     roleLine: 'Junior Data Analyst · SQL · Python · Excel',
@@ -179,8 +179,8 @@ export const ui = {
       h1em: 'lights up',
       h1b: ' when you ask it.',
       lede:
-        "I'm Andrés Moreno. I analyse data with Python, Pandas, SQL and Excel, and I'm learning machine learning. I come from networking, so I know where a lot of data comes from.",
-      ledeShort: "I analyse data with Python, Pandas, SQL and Excel, and I'm learning machine learning. I come from networking.",
+        "I'm Andrés Moreno. I analyse data with Python, Pandas, SQL and Excel, and I'm learning machine learning and how to use AI agents to analyse data. I come from networking, so I know where a lot of data comes from.",
+      ledeShort: "I analyse data with Python, Pandas, SQL and Excel, and I'm learning machine learning and AI agents. I come from networking.",
       ctaProjects: 'See projects',
       ctaCv: 'Download CV',
       ctaWrite: 'Write to me',
@@ -220,7 +220,7 @@ export const ui = {
     map: {
       title: 'Skills map',
       intro: "Filled nodes: I use them. Dotted nodes: I'm learning them. Each node will link to a project or notebook that proves it.",
-      alt: 'Skills map as a root network. In use: Python, Pandas, NumPy, SQL, Excel, statistics, Git and GitHub, Java and C++, networking. Learning: Power BI, machine learning and LLMs.',
+      alt: 'Skills map as a root network. In use: Python, Pandas, NumPy, SQL, Excel, statistics, Git and GitHub, Java and C++, networking. Learning: Power BI, machine learning, and LLMs and AI agents.',
     },
     education: { title: 'Education', inProgress: 'in progress' },
     about: {

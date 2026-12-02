@@ -30,7 +30,7 @@ const cv = {
       ]],
       ['Habilidades', [
         '<b>En uso:</b> Python (Pandas, NumPy), SQL (MySQL, SQLite), Excel intermedio/avanzado, estadística aplicada, Git y GitHub, Java y C++, redes.',
-        '<b>Aprendiendo:</b> fundamentos de machine learning, Power BI.',
+        '<b>Aprendiendo:</b> fundamentos de machine learning, Power BI, APIs de LLM (Claude, Gemini) y agentes de IA con Claude Code y MCP.',
       ]],
       ['Proyectos en curso', [
         '<b>Cómo se mueve Bogotá</b> (análisis · SQL, Python, Power BI). ¿En qué horas y localidades se concentran los viajes? Análisis exploratorio y dashboard con datos abiertos de Bogotá. Estado: definiendo los datos.',
@@ -54,7 +54,7 @@ const cv = {
       ]],
       ['Skills', [
         '<b>In use:</b> Python (Pandas, NumPy), SQL (MySQL, SQLite), intermediate/advanced Excel, applied statistics, Git and GitHub, Java and C++, networking.',
-        '<b>Learning:</b> machine learning fundamentals, Power BI.',
+        '<b>Learning:</b> machine learning fundamentals, Power BI, LLM APIs (Claude, Gemini) and AI agents with Claude Code and MCP.',
       ]],
       ['Projects in progress', [
         '<b>How Bogotá moves</b> (analysis · SQL, Python, Power BI). At what hours and in which districts do trips concentrate? Exploratory analysis and a dashboard with Bogotá open data. Status: defining the data.',

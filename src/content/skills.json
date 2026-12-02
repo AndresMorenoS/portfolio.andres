@@ -7,5 +7,5 @@
   { "id": "git", "name": { "es": "Git y GitHub", "en": "Git & GitHub" }, "state": "arraigado", "order": 6 },
   { "id": "ml", "name": { "es": "Machine learning", "en": "Machine learning" }, "state": "creciendo", "order": 7 },
   { "id": "powerbi", "name": { "es": "Power BI", "en": "Power BI" }, "state": "creciendo", "order": 8 },
-  { "id": "llms", "name": { "es": "LLMs y RAG", "en": "LLMs & RAG" }, "state": "siguiente", "order": 9 }
+  { "id": "llms", "name": { "es": "IA aplicada: LLMs y agentes", "en": "Applied AI: LLMs and agents" }, "state": "creciendo", "order": 9 }
 ]
