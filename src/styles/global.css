@@ -88,6 +88,7 @@
   .wrap {
     width: 100%;
     max-width: 1260px;
+    margin-inline: auto; /* centrado en pantallas anchas */
     box-sizing: border-box;
     padding: 88px 48px 40px;
   }
