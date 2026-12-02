@@ -52,6 +52,9 @@ export function startRail(aside: HTMLElement) {
       return { x: r.left - rr.left + r.width / 2, y: r.top - rr.top + r.height / 2 };
     });
     const vx = nodes.length ? nodes[0].x : 36;
+    // La vena nace debajo del nombre, no lo atraviesa.
+    const nameEl = aside.querySelector('.name');
+    const top = nameEl ? nameEl.getBoundingClientRect().bottom - rr.top + 14 : 0;
     const se = document.scrollingElement || document.documentElement;
     const prog = Math.min(1, se.scrollTop / Math.max(1, se.scrollHeight - window.innerHeight));
     const active = Math.max(0, links.findIndex((a) => a.classList.contains('on')));
@@ -72,7 +75,7 @@ export function startRail(aside: HTMLElement) {
 
     // La vena: el tramo crecido brilla, el resto queda tenue.
     const grown = H * (0.22 + 0.78 * prog);
-    for (let y = 0; y < H; y += 6) {
+    for (let y = top; y < H; y += 6) {
       const g = y < grown;
       const a = (g ? 0.42 : 0.1) + near(y) * 0.5;
       ctx.strokeStyle = `rgba(182,255,176,${a.toFixed(3)})`;
@@ -84,6 +87,7 @@ export function startRail(aside: HTMLElement) {
     }
     // Zarcillos
     for (const d of tendrils) {
+      if (d.y < top) continue;
       const g = d.y < grown;
       const a = (g ? 0.28 : 0.06) + near(d.y) * 0.55;
       const x0 = xAt(d.y);
@@ -106,8 +110,9 @@ export function startRail(aside: HTMLElement) {
     for (const p of spores) {
       if (dt) {
         p.y -= p.vy;
-        if (p.y < -4) p.y = H + 4;
+        if (p.y < top) p.y = H + 4;
       }
+      if (p.y < top) continue;
       const x = xAt(p.y) + p.dx + Math.sin(t * 0.8 + p.ph) * 3;
       const a = 0.12 + near(p.y) * 0.85;
       ctx.fillStyle = `rgba(${cols[p.c]},${a.toFixed(3)})`;
@@ -119,7 +124,7 @@ export function startRail(aside: HTMLElement) {
     if (cycle > 1.6) cycle = 0;
     if (!reduce && cycle < 1) {
       const e = 1 - Math.pow(1 - cycle, 3);
-      const py = e * target.y;
+      const py = top + e * (target.y - top);
       const grad = ctx.createLinearGradient(0, py - 70, 0, py);
       grad.addColorStop(0, 'rgba(41,230,255,0)');
       grad.addColorStop(1, 'rgba(41,230,255,.8)');

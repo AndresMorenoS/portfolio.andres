@@ -13,6 +13,7 @@ const { flip = false } = Astro.props;
   <svg viewBox="0 0 1200 60" preserveAspectRatio="none" fill="none">
     <path class="main" pathLength="1" d="M0 30 C 160 22, 260 40, 420 30 S 700 18, 860 32 S 1080 40, 1200 28"></path>
     <path class="twig" pathLength="1" d="M300 34 q 14 10 30 12 M560 26 q 10 -12 26 -16 M940 34 q 16 8 34 8"></path>
+    <circle cx="330" cy="46" r="2"></circle><circle cx="586" cy="10" r="2.4"></circle><circle cx="974" cy="42" r="2"></circle>
   </svg>
 </div>
 
@@ -22,7 +23,7 @@ const { flip = false } = Astro.props;
     max-width: 1260px;
     padding: 0 48px;
     box-sizing: border-box;
-    height: 40px;
+    height: 72px;
   }
   .flip svg {
     transform: scaleX(-1);
@@ -37,12 +38,17 @@ const { flip = false } = Astro.props;
     stroke-linecap: round;
   }
   .main {
-    stroke-opacity: 0.32;
-    stroke-width: 1;
+    stroke-opacity: 0.65;
+    stroke-width: 1.5;
+    filter: drop-shadow(0 0 3px rgba(182, 255, 176, 0.45));
   }
   .twig {
-    stroke-opacity: 0.22;
-    stroke-width: 0.8;
+    stroke-opacity: 0.45;
+    stroke-width: 1;
+  }
+  circle {
+    fill: var(--color-root);
+    opacity: 0.85;
   }
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
@@ -63,7 +69,7 @@ const { flip = false } = Astro.props;
   @media (max-width: 767px) {
     .divider {
       padding: 0 20px;
-      height: 28px;
+      height: 44px;
       margin-top: 40px;
     }
   }

@@ -1,6 +1,6 @@
 ---
 import { ui, type Lang } from '../i18n/ui';
-import map from '../assets/sotobosque/u-map.svg?url';
+import mapSvg from '../assets/sotobosque/u-map.svg?raw';
 
 interface Props {
   lang: Lang;
@@ -13,7 +13,7 @@ const t = ui[lang].map;
   <h2 class="h-section">{t.title}</h2>
   <p class="section-intro intro">{t.intro}</p>
   <div class="frame">
-    <img src={map} alt={t.alt} width="1200" height="440" loading="lazy" decoding="async" />
+    <div class="map" set:html={mapSvg.replace(/aria-label="[^"]*"/, `aria-label="${t.alt}"`)} />
   </div>
 </section>
 
@@ -26,18 +26,33 @@ const t = ui[lang].map;
     border-radius: 28px;
     padding: 12px;
     background: #090a0d;
-    overflow-x: auto;
   }
-  img {
+  .map :global(svg) {
     display: block;
     width: 100%;
-    min-width: 640px;
     height: auto;
+  }
+  .map :global(text) {
+    font-family: var(--font-sans);
   }
   @media (max-width: 767px) {
     .frame {
       border-radius: 20px;
       padding: 8px;
+    }
+    /* En móvil el mapa se ve entero; sus rótulos crecen para seguir legibles. */
+    .map :global(text) {
+      font-size: 34px;
+    }
+    /* Los rótulos del borde derecho se reubican para no salirse del marco. */
+    .map :global(text[x="914"]),
+    .map :global(text[x="1034"]) {
+      text-anchor: middle;
+      transform: translate(-14px, 40px);
+    }
+    .map :global(text[x="1104"]) {
+      text-anchor: end;
+      transform: translateX(-28px);
     }
   }
 </style>

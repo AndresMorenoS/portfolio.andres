@@ -79,7 +79,7 @@ const flowers = projects
       <p class="tip-title" data-tip-title></p>
       <p class="tip-text" data-tip-text></p>
     </div>
-    <p class="hint">{t.hero.hint}</p>
+    <p class="hint"><span class="hint-pointer">{t.hero.hint}</span><span class="hint-touch">{t.hero.hintTouch}</span></p>
   </div>
 
   <StatusPanel lang={lang} />
@@ -154,7 +154,7 @@ const flowers = projects
   /* Con el panel Estado flotando arriba a la derecha, la planta baja para que ninguna flor quede debajo. */
   @media (min-width: 1280px) {
     .field {
-      margin-top: 250px;
+      margin-top: 280px;
     }
   }
   .field img {
@@ -179,11 +179,12 @@ const flowers = projects
   }
   .tip {
     position: absolute;
-    left: 50%;
+    /* Centrado sin translate: queda siempre 24px dentro de la columna. */
+    left: 24px;
+    right: 24px;
+    margin-inline: auto;
     bottom: 44px;
-    width: max-content;
-    max-width: min(320px, 90%);
-    translate: -50% 0;
+    width: fit-content;
     text-align: center;
     padding: 12px 16px;
     border: 1px solid var(--color-line);
@@ -217,9 +218,25 @@ const flowers = projects
     font: 300 13px var(--font-sans);
     color: var(--color-ink-4);
   }
+  .hint-touch {
+    display: none;
+  }
   @media (hover: none) {
-    .hint {
+    .hint-pointer {
       display: none;
+    }
+    .hint-touch {
+      display: inline;
+    }
+  }
+  @media (min-width: 1024px) {
+    .ctas {
+      flex-wrap: nowrap;
+      gap: 12px;
+    }
+    .ctas .pill {
+      padding: 0 22px;
+      white-space: nowrap;
     }
   }
   @media (max-width: 767px) {

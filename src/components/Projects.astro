@@ -29,7 +29,10 @@ const color = (p: CollectionEntry<'projects'>) => projectColors[p.data.color];
     featured && (
       <a class="zone feature" href={r.project(featured.data.path)}>
         {featured.data.cover && (
-          <Image src={featured.data.cover} alt={featured.data.coverAlt ?? ''} class="thumb" width={560} height={300} />
+          <figure class="fig">
+            <Image src={featured.data.cover} alt={featured.data.coverAlt ?? ''} class="thumb" width={560} height={300} />
+            {featured.data.status !== 'terminado' && <figcaption>{t.sketch}</figcaption>}
+          </figure>
         )}
         <div class="body">
           <h3>{featured.data.title}</h3>
@@ -51,7 +54,12 @@ const color = (p: CollectionEntry<'projects'>) => projectColors[p.data.color];
     {
       others.map((p) => (
         <a class="zone card" href={r.project(p.data.path)}>
-          {p.data.cover && <Image src={p.data.cover} alt={p.data.coverAlt ?? ''} class="thumb" width={560} height={300} />}
+          {p.data.cover && (
+            <figure class="fig">
+              <Image src={p.data.cover} alt={p.data.coverAlt ?? ''} class="thumb" width={560} height={300} />
+              {p.data.status !== 'terminado' && <figcaption>{t.sketch}</figcaption>}
+            </figure>
+          )}
           <h3>{p.data.title}</h3>
           <p class="summary">{p.data.summary}</p>
           <p class="meta" style={`color:${color(p).text}`}>
@@ -103,6 +111,16 @@ const color = (p: CollectionEntry<'projects'>) => projectColors[p.data.color];
     gap: 32px;
     align-items: center;
     padding: 24px;
+  }
+  .fig {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  figcaption {
+    font: 300 12px var(--font-sans);
+    color: var(--color-ink-4);
   }
   .thumb {
     display: block;

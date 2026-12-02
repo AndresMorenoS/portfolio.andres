@@ -60,6 +60,7 @@ export const ui = {
       ctaWrite: 'Escríbeme',
       plantAlt: 'Planta bioluminiscente con cuatro flores, una por proyecto, sobre una red de raíces',
       hint: 'Acerca el cursor a una flor para ver el gráfico de su proyecto.',
+      hintTouch: 'Toca una flor para ver el gráfico de su proyecto.',
       illustrative: 'gráfico ilustrativo',
     },
     status: {
@@ -83,6 +84,7 @@ export const ui = {
       seedsIntro: 'Semillas: arrancan cuando los dos brotes de arriba estén publicados.',
       seed: 'SEMILLA',
       openCase: 'Ver el caso de estudio',
+      sketch: 'Boceto ilustrativo, aún sin datos',
     },
     path: {
       title: 'Ruta de aprendizaje',
@@ -184,6 +186,7 @@ export const ui = {
       ctaWrite: 'Write to me',
       plantAlt: 'Bioluminescent plant with four flowers, one per project, over a network of roots',
       hint: 'Bring the cursor close to a flower to see its project chart.',
+      hintTouch: 'Tap a flower to see its project chart.',
       illustrative: 'illustrative chart',
     },
     status: {
@@ -207,6 +210,7 @@ export const ui = {
       seedsIntro: 'Seeds: they start once the two projects above are published.',
       seed: 'SEED',
       openCase: 'Open the case study',
+      sketch: 'Illustrative sketch, no data yet',
     },
     path: {
       title: 'Learning path',

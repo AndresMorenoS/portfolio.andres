@@ -26,7 +26,7 @@ function spores(n, W, H, cols, yBias = 0) { let s = ''; for (let i = 0; i < n; i
     s += `<path d="M${k.x - k.r} ${k.y} Q ${k.x} ${k.y - k.r * .95} ${k.x + k.r} ${k.y} Q ${k.x} ${k.y + k.r * .28} ${k.x - k.r} ${k.y} Z" fill="${k.c}" fill-opacity=".10" stroke="${k.c}" stroke-width="1.6"/>`;
     for (let g = 0; g <= 22; g++) { const t = g / 22, gx = k.x - k.r + t * 2 * k.r, gy = k.y - Math.sin(t * Math.PI) * k.r * .47; s += `<line x1="${k.x}" y1="${f(k.y + k.r * .14)}" x2="${f(gx)}" y2="${f(gy)}" stroke="${k.c}" stroke-width=".7" opacity=".55"/>`; }
     for (let p = 0; p < 60; p++) s += `<circle cx="${f(k.x + G() * k.r * .7)}" cy="${f(k.y - k.r * .6 - Math.abs(G()) * k.r * .9)}" r="${(.6 + R() * 1.6).toFixed(2)}" fill="${k.c}" opacity="${(.3 + R() * .7).toFixed(2)}"/>`;
-    s += `<text x="${k.x}" y="${f(k.y + k.r * .55)}" text-anchor="middle" font-family="Sora, sans-serif" font-size="12" letter-spacing="3" fill="${k.c}">${k.label}</text>`;
+    s += `<text x="${f(k.x + 9)}" y="${f(k.y + k.r * .5)}" text-anchor="start" font-family="Sora, sans-serif" font-size="12" letter-spacing="3" fill="${k.c}">${k.label}</text>`;
   }
   s += '</svg>'; fs.writeFileSync(out + '/u-hero.svg', s);
 })();

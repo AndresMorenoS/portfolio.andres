@@ -14,7 +14,7 @@ function shapePoints(kind: Shape, n: number, R: () => number): [number, number][
       // Viajes por hora: dos picos (mañana y tarde).
       const b = Math.floor(u * 11);
       const h = [0.3, 0.6, 0.95, 0.5, 0.35, 0.4, 0.55, 1, 0.7, 0.35, 0.2][b];
-      x = (b / 10 - 0.5) * 1.6 + (R() - 0.5) * 0.1;
+      x = (b / 10 - 0.5) * 1.6 + (R() - 0.5) * 0.075;
       y = 0.6 - v * h * 1.2;
     } else if (kind === 'spikes') {
       // Tráfico por ventana con dos picos anómalos.
@@ -115,6 +115,8 @@ export function startHero(root: HTMLElement) {
     ctx.clearRect(0, 0, W, H);
     const m = pointer || { x: -1e4, y: -1e4 };
     const step = dt * 60;
+    // Mientras una flor florece, el resto del campo se apaga para que su gráfico se lea.
+    const dim = 1 - 0.65 * Math.max(0, ...flowers.map((f) => f.bloom));
     for (const p of spores) {
       if (dt) {
         p.y += p.vy * step;
@@ -126,7 +128,7 @@ export function startHero(root: HTMLElement) {
       }
       const near = Math.max(0, 1 - Math.hypot(p.x - m.x, p.y - m.y) / 170);
       const r = p.r * (1 + near * 1.6);
-      ctx.fillStyle = `rgba(${p.c},${(0.08 + near * 0.9).toFixed(3)})`;
+      ctx.fillStyle = `rgba(${p.c},${((0.08 + near * 0.9) * dim).toFixed(3)})`;
       ctx.fillRect(p.x - r / 2, p.y - r / 2, r, r);
     }
 
@@ -149,12 +151,31 @@ export function startHero(root: HTMLElement) {
       ctx.beginPath();
       ctx.arc(x, y, 30 + k * 40, 0, 6.283);
       ctx.fill();
+      // Línea base del gráfico (barras y picos), para que se lea como gráfico y no como nube.
+      const shape = f.el.dataset.shape;
+      if (k > 0.3 && (shape === 'bars' || shape === 'spikes')) {
+        const by = y + (shape === 'bars' ? 0.62 : 0.52) * sz;
+        ctx.strokeStyle = `rgba(${f.rgb},${(0.55 * k).toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x - 0.9 * sz, by);
+        ctx.lineTo(x + 0.9 * sz, by);
+        ctx.stroke();
+      }
       ctx.fillStyle = `rgba(${f.rgb},${(0.12 + 0.75 * k).toFixed(3)})`;
+      const pos = (q: Flower['pts'][number]) => {
+        const jx = Math.sin(t * 1.5 + q.ph) * 0.01;
+        return [x + ((q.tx + q.ox * 0.4 + jx) * k + q.ox * 6 * (1 - k)) * sz, y + ((q.ty + q.oy * 0.4) * k + q.oy * 6 * (1 - k)) * sz];
+      };
       for (const q of f.pts) {
-        const jx = Math.sin(t * 1.5 + q.ph) * 0.015;
-        const px = x + ((q.tx + q.ox + jx) * k + q.ox * 6 * (1 - k)) * sz;
-        const py = y + ((q.ty + q.oy) * k + q.oy * 6 * (1 - k)) * sz;
+        const [px, py] = pos(q);
         ctx.fillRect(px, py, 1.6, 1.6);
+      }
+      // Núcleo blanco de floración en una parte de las partículas.
+      ctx.fillStyle = `rgba(246,248,250,${(0.55 * k).toFixed(3)})`;
+      for (let i = 0; i < f.pts.length; i += 5) {
+        const [px, py] = pos(f.pts[i]);
+        ctx.fillRect(px + 0.3, py + 0.3, 1, 1);
       }
     }
     ctx.globalCompositeOperation = 'source-over';
