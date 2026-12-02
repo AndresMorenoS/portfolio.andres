@@ -1,0 +1,573 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T14:32:07.559Z",
+  "title": "Design System: Andrés Moreno · Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "loam": {
+        "role": "neutral",
+        "displayName": "Loam",
+        "canonical": "oklch(15.5% 0.007 271)",
+        "tonalRamp": [
+          "oklch(15% 0.004 271)",
+          "oklch(26% 0.007 271)",
+          "oklch(37% 0.007 271)",
+          "oklch(48% 0.007 271)",
+          "oklch(59% 0.007 271)",
+          "oklch(70% 0.007 271)",
+          "oklch(82% 0.005 271)",
+          "oklch(95% 0.002 271)"
+        ]
+      },
+      "mire": {
+        "role": "neutral",
+        "displayName": "Mire",
+        "canonical": "oklch(26.6% 0.034 208)",
+        "tonalRamp": [
+          "oklch(15% 0.023 208)",
+          "oklch(26% 0.034 208)",
+          "oklch(37% 0.034 208)",
+          "oklch(48% 0.034 208)",
+          "oklch(59% 0.034 208)",
+          "oklch(70% 0.034 208)",
+          "oklch(82% 0.027 208)",
+          "oklch(95% 0.009 208)"
+        ]
+      },
+      "veil": {
+        "role": "neutral",
+        "displayName": "Veil",
+        "canonical": "oklch(23.0% 0.012 264)",
+        "tonalRamp": [
+          "oklch(15% 0.008 264)",
+          "oklch(26% 0.012 264)",
+          "oklch(37% 0.012 264)",
+          "oklch(48% 0.012 264)",
+          "oklch(59% 0.012 264)",
+          "oklch(70% 0.012 264)",
+          "oklch(82% 0.010 264)",
+          "oklch(95% 0.003 264)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "oklch(31.2% 0.024 261)",
+        "tonalRamp": [
+          "oklch(15% 0.016 261)",
+          "oklch(26% 0.024 261)",
+          "oklch(37% 0.024 261)",
+          "oklch(48% 0.024 261)",
+          "oklch(59% 0.024 261)",
+          "oklch(70% 0.024 261)",
+          "oklch(82% 0.019 261)",
+          "oklch(95% 0.006 261)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "canonical": "oklch(38.1% 0.028 261)",
+        "tonalRamp": [
+          "oklch(15% 0.019 261)",
+          "oklch(26% 0.028 261)",
+          "oklch(37% 0.028 261)",
+          "oklch(48% 0.028 261)",
+          "oklch(59% 0.028 261)",
+          "oklch(70% 0.028 261)",
+          "oklch(82% 0.022 261)",
+          "oklch(95% 0.007 261)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "oklch(17.7% 0.011 261)",
+        "tonalRamp": [
+          "oklch(15% 0.008 261)",
+          "oklch(26% 0.011 261)",
+          "oklch(37% 0.011 261)",
+          "oklch(48% 0.011 261)",
+          "oklch(59% 0.011 261)",
+          "oklch(70% 0.011 261)",
+          "oklch(82% 0.009 261)",
+          "oklch(95% 0.003 261)"
+        ]
+      },
+      "spore-cyan": {
+        "role": "primary",
+        "displayName": "Spore Cyan",
+        "canonical": "oklch(84.9% 0.141 209)",
+        "tonalRamp": [
+          "oklch(15% 0.096 209)",
+          "oklch(26% 0.141 209)",
+          "oklch(37% 0.141 209)",
+          "oklch(48% 0.141 209)",
+          "oklch(59% 0.141 209)",
+          "oklch(70% 0.141 209)",
+          "oklch(82% 0.111 209)",
+          "oklch(95% 0.036 209)"
+        ]
+      },
+      "spore-cyan-text": {
+        "role": "primary",
+        "displayName": "Spore Cyan (text)",
+        "canonical": "oklch(89.3% 0.106 207)",
+        "tonalRamp": [
+          "oklch(15% 0.072 207)",
+          "oklch(26% 0.106 207)",
+          "oklch(37% 0.106 207)",
+          "oklch(48% 0.106 207)",
+          "oklch(59% 0.106 207)",
+          "oklch(70% 0.106 207)",
+          "oklch(82% 0.083 207)",
+          "oklch(95% 0.027 207)"
+        ]
+      },
+      "spore-lilac": {
+        "role": "secondary",
+        "displayName": "Spore Lilac",
+        "canonical": "oklch(73.0% 0.166 300)",
+        "tonalRamp": [
+          "oklch(15% 0.113 300)",
+          "oklch(26% 0.166 300)",
+          "oklch(37% 0.166 300)",
+          "oklch(48% 0.166 300)",
+          "oklch(59% 0.166 300)",
+          "oklch(70% 0.166 300)",
+          "oklch(82% 0.131 300)",
+          "oklch(95% 0.042 300)"
+        ]
+      },
+      "spore-lilac-text": {
+        "role": "secondary",
+        "displayName": "Spore Lilac (text)",
+        "canonical": "oklch(79.4% 0.124 301)",
+        "tonalRamp": [
+          "oklch(15% 0.084 301)",
+          "oklch(26% 0.124 301)",
+          "oklch(37% 0.124 301)",
+          "oklch(48% 0.124 301)",
+          "oklch(59% 0.124 301)",
+          "oklch(70% 0.124 301)",
+          "oklch(82% 0.097 301)",
+          "oklch(95% 0.031 301)"
+        ]
+      },
+      "root": {
+        "role": "tertiary",
+        "displayName": "Root Glow",
+        "canonical": "oklch(93.3% 0.128 143)",
+        "tonalRamp": [
+          "oklch(15% 0.087 143)",
+          "oklch(26% 0.128 143)",
+          "oklch(37% 0.128 143)",
+          "oklch(48% 0.128 143)",
+          "oklch(59% 0.128 143)",
+          "oklch(70% 0.128 143)",
+          "oklch(82% 0.100 143)",
+          "oklch(95% 0.032 143)"
+        ]
+      },
+      "bloom": {
+        "role": "neutral",
+        "displayName": "Bloom",
+        "canonical": "oklch(97.8% 0.003 248)",
+        "tonalRamp": [
+          "oklch(15% 0.002 248)",
+          "oklch(26% 0.003 248)",
+          "oklch(37% 0.003 248)",
+          "oklch(48% 0.003 248)",
+          "oklch(59% 0.003 248)",
+          "oklch(70% 0.003 248)",
+          "oklch(82% 0.003 248)",
+          "oklch(95% 0.001 248)"
+        ]
+      },
+      "amber": {
+        "role": "project",
+        "displayName": "Ember Amber",
+        "canonical": "oklch(85.6% 0.124 75)",
+        "tonalRamp": [
+          "oklch(15% 0.084 75)",
+          "oklch(26% 0.124 75)",
+          "oklch(37% 0.124 75)",
+          "oklch(48% 0.124 75)",
+          "oklch(59% 0.124 75)",
+          "oklch(70% 0.124 75)",
+          "oklch(82% 0.097 75)",
+          "oklch(95% 0.031 75)"
+        ]
+      },
+      "amber-text": {
+        "role": "project",
+        "displayName": "Ember Amber (text)",
+        "canonical": "oklch(89.9% 0.089 78)",
+        "tonalRamp": [
+          "oklch(15% 0.061 78)",
+          "oklch(26% 0.089 78)",
+          "oklch(37% 0.089 78)",
+          "oklch(48% 0.089 78)",
+          "oklch(59% 0.089 78)",
+          "oklch(70% 0.089 78)",
+          "oklch(82% 0.070 78)",
+          "oklch(95% 0.023 78)"
+        ]
+      },
+      "pink": {
+        "role": "project",
+        "displayName": "Signal Pink",
+        "canonical": "oklch(77.9% 0.158 348)",
+        "tonalRamp": [
+          "oklch(15% 0.107 348)",
+          "oklch(26% 0.158 348)",
+          "oklch(37% 0.158 348)",
+          "oklch(48% 0.158 348)",
+          "oklch(59% 0.158 348)",
+          "oklch(70% 0.158 348)",
+          "oklch(82% 0.124 348)",
+          "oklch(95% 0.040 348)"
+        ]
+      },
+      "pink-text": {
+        "role": "project",
+        "displayName": "Signal Pink (text)",
+        "canonical": "oklch(80.5% 0.136 348)",
+        "tonalRamp": [
+          "oklch(15% 0.092 348)",
+          "oklch(26% 0.136 348)",
+          "oklch(37% 0.136 348)",
+          "oklch(48% 0.136 348)",
+          "oklch(59% 0.136 348)",
+          "oklch(70% 0.136 348)",
+          "oklch(82% 0.107 348)",
+          "oklch(95% 0.034 348)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(94.4% 0.015 257)",
+        "tonalRamp": [
+          "oklch(15% 0.011 257)",
+          "oklch(26% 0.015 257)",
+          "oklch(37% 0.015 257)",
+          "oklch(48% 0.015 257)",
+          "oklch(59% 0.015 257)",
+          "oklch(70% 0.015 257)",
+          "oklch(82% 0.012 257)",
+          "oklch(95% 0.004 257)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "oklch(87.1% 0.026 254)",
+        "tonalRamp": [
+          "oklch(15% 0.018 254)",
+          "oklch(26% 0.026 254)",
+          "oklch(37% 0.026 254)",
+          "oklch(48% 0.026 254)",
+          "oklch(59% 0.026 254)",
+          "oklch(70% 0.026 254)",
+          "oklch(82% 0.021 254)",
+          "oklch(95% 0.007 254)"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "oklch(77.2% 0.030 257)",
+        "tonalRamp": [
+          "oklch(15% 0.020 257)",
+          "oklch(26% 0.030 257)",
+          "oklch(37% 0.030 257)",
+          "oklch(48% 0.030 257)",
+          "oklch(59% 0.030 257)",
+          "oklch(70% 0.030 257)",
+          "oklch(82% 0.023 257)",
+          "oklch(95% 0.007 257)"
+        ]
+      },
+      "ink-4": {
+        "role": "neutral",
+        "displayName": "Ink 4",
+        "canonical": "oklch(68.2% 0.032 258)",
+        "tonalRamp": [
+          "oklch(15% 0.022 258)",
+          "oklch(26% 0.032 258)",
+          "oklch(37% 0.032 258)",
+          "oklch(48% 0.032 258)",
+          "oklch(59% 0.032 258)",
+          "oklch(70% 0.032 258)",
+          "oklch(82% 0.025 258)",
+          "oklch(95% 0.008 258)"
+        ]
+      }
+    },
+    "projectAccents": {
+      "cyan": {
+        "accent": "#29E6FF",
+        "text": "#7EF0FF",
+        "rgb": "41,230,255",
+        "tint": "#0E2A2E"
+      },
+      "amber": {
+        "accent": "#FFC46E",
+        "text": "#FFD79A",
+        "rgb": "255,196,110",
+        "tint": "#2A2112"
+      },
+      "lilac": {
+        "accent": "#B98CFF",
+        "text": "#C9A9FF",
+        "rgb": "185,140,255",
+        "tint": "#1E1730"
+      },
+      "pink": {
+        "accent": "#FF8AC8",
+        "text": "#FF9ACF",
+        "rgb": "255,138,200",
+        "tint": "#2A1322"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero H1, contact H2, case-study H1; may light one phrase."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title-lg": {
+        "displayName": "Title Large",
+        "purpose": "Featured project title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project card and seed-list titles."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Rail name, status panel heading, hover tip title."
+      },
+      "body-lg": {
+        "displayName": "Body Large",
+        "purpose": "Hero lede, case-study question."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Summaries and intros, 44-62ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nav, pills, strong panel lines."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Project code, tag and stage, after the title, in the project text accent."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Sketch captions, hints, coordinates."
+      }
+    },
+    "shadows": [
+      {
+        "name": "pulse-ring",
+        "value": "0 0 0 0 rgba(182,255,176,.55) -> 0 0 0 7px rgba(182,255,176,0)",
+        "purpose": "Availability beat (2.6s), the only animated shadow."
+      },
+      {
+        "name": "halo-ring",
+        "value": "0 0 0 4px #0b0c0f, 0 0 0 5px rgba(246,248,250,.5)",
+        "purpose": "Active node in the mobile vein."
+      },
+      {
+        "name": "root-glow",
+        "value": "drop-shadow(0 0 3px rgba(182,255,176,.45))",
+        "purpose": "Filter on the main stroke of root dividers."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-soft",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every state change, 0.35-0.6s."
+      },
+      {
+        "name": "ring-beat",
+        "value": "2.6s ease-in-out infinite",
+        "purpose": "Availability ring core."
+      },
+      {
+        "name": "ring-spin",
+        "value": "12s linear infinite",
+        "purpose": "Learning ring stroke."
+      },
+      {
+        "name": "ring-breathe",
+        "value": "4s ease-in-out infinite",
+        "purpose": "Languages ring stroke, opacity .45 to 1."
+      },
+      {
+        "name": "root-grow",
+        "value": "animation-timeline: view(); animation-range: entry 10% cover 45%",
+        "purpose": "Root dividers draw with scroll; complete without support or with reduced motion."
+      },
+      {
+        "name": "vein-pulse",
+        "value": "2.6s travel (cubic ease-out) then 0.35 bloom",
+        "purpose": "Rail pulse travelling to the active node."
+      },
+      {
+        "name": "menu-unroll",
+        "value": "grid-template-rows 0.5s + clip-path 0.6s, 40ms stagger",
+        "purpose": "Mobile menu opening as a root."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "one still frame",
+        "purpose": "Canvases draw a single frame and redraw on demand only; CSS animation and transition are none."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "767px"
+      },
+      {
+        "name": "rail",
+        "value": "1024px"
+      },
+      {
+        "name": "status-float",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action: cyan stroke over a faint tint.",
+      "html": "<a class=\"ds-pill ds-pill-pri\" href=\"#\">Ver proyectos</a>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 26px;border-radius:999px;font:400 16px 'Sora',sans-serif;text-decoration:none;cursor:pointer;transition:background .4s cubic-bezier(.16,1,.3,1),border-color .4s cubic-bezier(.16,1,.3,1),color .4s cubic-bezier(.16,1,.3,1)} .ds-pill-pri{border:1.5px solid #29e6ff;color:#e6fcff;background:rgba(41,230,255,.06)} .ds-pill-pri:hover{background:rgba(41,230,255,.18);color:#fff} .ds-pill:focus-visible{outline:1.5px solid #b6ffb0;outline-offset:4px}"
+    },
+    {
+      "name": "Secondary Pill",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary action: line-strong stroke, lilac on hover.",
+      "html": "<a class=\"ds-pill2\" href=\"#\">Descargar CV</a>",
+      "css": ".ds-pill2{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font:400 16px 'Sora',sans-serif;text-decoration:none;border:1px solid #3a4352;color:#c9d6e6;background:transparent;transition:border-color .4s cubic-bezier(.16,1,.3,1),color .4s cubic-bezier(.16,1,.3,1)} .ds-pill2:hover{border-color:#b98cff;color:#fff} .ds-pill2:focus-visible{outline:1.5px solid #b6ffb0;outline-offset:4px}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Text field on panel fill; root on focus.",
+      "html": "<label class=\"ds-label\">Nombre<input class=\"ds-input\" placeholder=\"Tu nombre\"></label>",
+      "css": ".ds-label{display:flex;flex-direction:column;gap:8px;font:300 14px 'Sora',sans-serif;color:#c9d6e6} .ds-input{font:16px 'Sora',sans-serif;color:#e6edf7;background:#0e1116;border:1px solid #2a313d;border-radius:14px;padding:14px 16px;caret-color:#b6ffb0;transition:border-color .4s cubic-bezier(.16,1,.3,1)} .ds-input::placeholder{color:#8d9aad} .ds-input:focus{border-color:#b6ffb0;outline:none}"
+    },
+    {
+      "name": "Project Zone",
+      "kind": "card",
+      "refersTo": "card-zone",
+      "description": "Outlined project card; meta line in the project accent after the title.",
+      "html": "<a class=\"ds-zone\" href=\"#\"><h3 class=\"ds-zone-t\">Anomalías en tráfico de red</h3><p class=\"ds-zone-s\">Estadística de flujos y ML sobre UNSW-NB15.</p><p class=\"ds-zone-m\">E-02 · Redes · Etapa 2 de 5</p></a>",
+      "css": ".ds-zone{display:flex;flex-direction:column;gap:14px;padding:20px;border:1px solid #2a313d;border-radius:24px;color:inherit;text-decoration:none;transition:border-color .5s cubic-bezier(.16,1,.3,1),background .5s cubic-bezier(.16,1,.3,1)} .ds-zone:hover{border-color:#4c5a6e;background:#0f1217} .ds-zone:focus-visible{outline:1.5px solid #b6ffb0;outline-offset:4px} .ds-zone-t{margin:0;font:200 30px/1.1 'Josefin Sans',sans-serif;color:#f6f8fa} .ds-zone-s{margin:0;font:300 15px/1.6 'Sora',sans-serif;color:#c9d6e6} .ds-zone-m{margin:0;font:400 12px 'Sora',sans-serif;letter-spacing:.12em;color:#ff9acf}"
+    },
+    {
+      "name": "Rail Node",
+      "kind": "nav",
+      "refersTo": "nav-node",
+      "description": "Vein nav link with hollow node; the active section fills bloom.",
+      "html": "<nav class=\"ds-rail\"><a href=\"#\"><span class=\"ds-dot\"></span>Inicio</a><a class=\"on\" href=\"#\"><span class=\"ds-dot\"></span>Proyectos</a><a href=\"#\"><span class=\"ds-dot\"></span>Contacto</a></nav>",
+      "css": ".ds-rail{display:flex;flex-direction:column;gap:18px} .ds-rail a{display:flex;align-items:center;gap:16px;min-height:44px;color:#a9b6c8;text-decoration:none;font:400 15px 'Sora',sans-serif;transition:color .4s cubic-bezier(.16,1,.3,1)} .ds-rail a:hover,.ds-rail a.on{color:#f6f8fa} .ds-rail a:focus-visible{outline:1.5px solid #b6ffb0;outline-offset:4px;border-radius:999px} .ds-dot{width:12px;height:12px;border-radius:50%;border:1px solid #8d9aad;background:#0b0c0f;transition:background .4s,border-color .4s,transform .4s cubic-bezier(.16,1,.3,1)} .ds-rail a:hover .ds-dot{border-color:#7ef0ff;transform:scale(1.15)} .ds-rail a.on .ds-dot{background:#f6f8fa;border-color:#f6f8fa}"
+    },
+    {
+      "name": "Status Ring",
+      "kind": "custom",
+      "description": "Dashed ring with core: beat (available), spin (learning), breathe (languages).",
+      "html": "<div class=\"ds-rings\"><span class=\"ds-ring ds-beat\" style=\"color:#b6ffb0\"><i></i></span><span class=\"ds-ring ds-spin\" style=\"color:#7ef0ff\"><i></i></span><span class=\"ds-ring ds-breathe\" style=\"color:#c9a9ff\"><i></i></span></div>",
+      "css": ".ds-rings{display:flex;gap:16px} .ds-ring{position:relative;width:24px;height:24px;display:grid;place-items:center} .ds-ring::before{content:'';position:absolute;inset:0;border-radius:50%;border:1.5px dashed currentColor} .ds-ring i{width:7px;height:7px;border-radius:50%;background:currentColor} .ds-beat i{animation:ds-beat 2.6s ease-in-out infinite} .ds-spin::before{animation:ds-spin 12s linear infinite} .ds-breathe::before{animation:ds-breathe 4s ease-in-out infinite} @keyframes ds-beat{0%,100%{box-shadow:0 0 0 0 rgba(182,255,176,.55)}60%{box-shadow:0 0 0 7px rgba(182,255,176,0)}} @keyframes ds-spin{to{transform:rotate(360deg)}} @keyframes ds-breathe{0%,100%{opacity:.45}50%{opacity:1}} @media (prefers-reduced-motion:reduce){.ds-ring i,.ds-ring::before{animation:none}}"
+    },
+    {
+      "name": "Stage Progress",
+      "kind": "custom",
+      "description": "Five-stage track: done root dot, current dashed cyan ring, pending outline.",
+      "html": "<div class=\"ds-sp\"><span class=\"ds-n ds-done\"></span><span class=\"ds-seg ds-grown\"></span><span class=\"ds-n ds-done\"></span><span class=\"ds-seg ds-grown\"></span><span class=\"ds-n ds-now\"></span><span class=\"ds-seg\"></span><span class=\"ds-n\"></span><span class=\"ds-seg\"></span><span class=\"ds-n\"></span></div>",
+      "css": ".ds-sp{display:flex;align-items:center;width:320px} .ds-n{width:14px;height:14px;border-radius:50%;box-sizing:border-box;flex:none;border:1px solid #3a4352} .ds-done{background:#b6ffb0;border:0} .ds-now{border:1.5px dashed #7ef0ff} .ds-seg{flex:1;height:1px;background:#3a4352} .ds-grown{background:linear-gradient(90deg,#b6ffb0,#3a4352)}"
+    },
+    {
+      "name": "Root Divider",
+      "kind": "custom",
+      "description": "Glowing root that grows with scroll; shown complete when motion is reduced.",
+      "html": "<svg class=\"ds-root\" viewBox=\"0 0 1200 60\" preserveAspectRatio=\"none\" fill=\"none\"><path class=\"ds-main\" d=\"M0 30 C 160 22, 260 40, 420 30 S 700 18, 860 32 S 1080 40, 1200 28\"/><path class=\"ds-twig\" d=\"M300 34 q 14 10 30 12 M560 26 q 10 -12 26 -16 M940 34 q 16 8 34 8\"/><circle cx=\"330\" cy=\"46\" r=\"2\"/><circle cx=\"586\" cy=\"10\" r=\"2.4\"/><circle cx=\"974\" cy=\"42\" r=\"2\"/></svg>",
+      "css": ".ds-root{width:100%;height:72px;overflow:visible} .ds-root path{stroke:#b6ffb0;stroke-linecap:round} .ds-main{stroke-opacity:.65;stroke-width:1.5;filter:drop-shadow(0 0 3px rgba(182,255,176,.45))} .ds-twig{stroke-opacity:.45;stroke-width:1} .ds-root circle{fill:#b6ffb0;opacity:.85}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Sotobosque de datos bioluminiscente",
+    "overview": "The site is a forest floor at night. The ground is loam near-black, and everything that matters emits its own light: spores drift, a root vein runs down the side, and the four projects are flowers on a single plant that open into the particle chart of their own question. Nothing is lit from outside. Depth comes from glow and from the dark between things, never from cast shadows or raised cards.\n\nType is drawn in hairlines. A very thin geometric display face carries headlines at large sizes; a light humanist geometric sans carries everything that has to be read fast. The palette is loam plus spore light: cyan as the voice of action, lilac as its companion, root green as the color of life and state, and one accent per project. The world is dark only; there is no light theme.\n\nMotion is organic and slow (a single soft out-ease, 0.35–0.6s), and every loop is optional: with reduced motion each canvas shows one still frame and every root is drawn complete.",
+    "keyCharacteristics": [
+      "Loam ground, light emitted rather than cast; additive (`lighter` / `screen`) blending for every canvas.",
+      "Hairline display type (Josefin Sans 100–300) over light Sora (300/400) body.",
+      "Accent discipline: cyan acts, root lives, lilac accompanies, each project owns one hue.",
+      "Organic signatures (hero flowers, living vein, growing roots) carry the identity; containers stay quiet outlines.",
+      "Honesty is visual: every chart without real data is captioned as an illustrative sketch."
+    ],
+    "rules": [
+      {
+        "name": "The Emitted Light Rule",
+        "body": "Accents are light sources, never fills. They appear as strokes, text, particles and glows; the only filled accent areas are tints under 20% alpha (pill-pri rest 6%, hover 18%) and the dark per-project wash.",
+        "section": "colors"
+      },
+      {
+        "name": "The Root Means Alive Rule",
+        "body": "Root green signals focus, availability, growth and completion. It is not a project color and never decorates.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Hue Per Project Rule",
+        "body": "A project's code, meta line, case-study links, selection and wash all use its own accent; no project borrows another's.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lit Word Rule",
+        "body": "A display headline may light one phrase: the `em` drops italics, rises to weight 300 and takes an accent (spore-cyan-text in the hero, root in contact). One lit phrase per headline.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Ceiling Rule",
+        "body": "Display never goes above weight 300 and body never above 400. Weight contrast comes from size, not from bold.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Cast Shadow Rule",
+        "body": "Nothing is lifted off the ground. Every box-shadow is zero-offset and reads as emitted light or a halo, never as a surface hovering above another.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** label every chart, cover and figure that lacks real data as an illustrative sketch (\"Boceto ilustrativo, aún sin datos\" / \"Illustrative sketch, no data yet\"; \"gráfico ilustrativo\" / \"illustrative chart\" in the hero tip) until the project has real results.",
+      "**Do** keep every animated canvas on the shared loop: paused off-screen and in hidden tabs, and under `prefers-reduced-motion` drawing exactly one still frame, redrawn only on demand.",
+      "**Do** kill CSS animation and transition globally under reduced motion and show roots fully grown.",
+      "**Do** give each project exactly one accent from cyan, amber, lilac, pink, and apply it to its meta line, case-study links, selection and wash.",
+      "**Do** use the soft out-ease (cubic-bezier(0.16, 1, 0.3, 1)) at 0.35–0.6s for every state change.",
+      "**Do** keep targets at 44px minimum and focus on the 1.5px root outline at 4px offset."
+    ],
+    "donts": [
+      "**Don't** show years, dates of study or semester anywhere about the person: education is listed as institution and status only. (Dataset names that contain a year, such as a survey title, are source citations, not a timeline.)",
+      "**Don't** present a sketch chart, metric or result as real.",
+      "**Don't** add a light theme or a light surface; the ground is always loam.",
+      "**Don't** use root green as a project color or as decoration.",
+      "**Don't** cast shadows or offset shadows; depth is glow, glass and dark space.",
+      "**Don't** set display type heavier than 300 or body heavier than 400.",
+      "**Don't** fill large areas with accent color; accents are strokes, text and light."
+    ]
+  }
+}
