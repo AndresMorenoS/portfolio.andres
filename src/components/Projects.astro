@@ -1,93 +1,236 @@
 ---
-import CSSIcon from '../icons/CSSIcon.astro'
-import HTMLIcon from '../icons/HTMLIcon.astro'
-import JavaScriptIcon from '../icons/JSIcon.astro'
-import TailwindIcon from '../icons/TailwindIcon.astro'
-import SocialPill from "../icons/SocialPill.astro";
-import GitHubIcon from "../icons/GitHub.astro";
-const TAGS = {
-  CSS: {
-    name: 'CSS',
-    class: 'bg-[#003159] text-white',
-    icon: CSSIcon
-  },
-  HTML: {
-    name: 'HMTL',
-    class: 'bg-[#E34F26] text-white',
-    icon: HTMLIcon
-  },
-  JAVASCRIPT: {
-    name: 'JAVASCRIPT',
-    class: 'bg-black text-white',
-    icon: JavaScriptIcon
-  },
-  TAILWIND: {
-    name: 'Tailwind CSS',
-    class: 'bg-[#003159] text-white',
-    icon:  TailwindIcon
-  },
-}
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { ui, routes, projectColors, type Lang } from '../i18n/ui';
+import StageProgress from './StageProgress.astro';
 
-const PROJECTS = [
-  {
-    title: "Template project",
-    description: "This is a template project, this is not from my authority, its just a way to style the projects",
-    link: 'https://tureng.com/es/espanol-ingles/hey',
-    github: 'https://github.com/yourusername/project',
-    image: '/projects/template_web.webp',
-    tags: [TAGS.HTML, TAGS.CSS, TAGS.JAVASCRIPT, TAGS.TAILWIND]
-  }
-]
+interface Props {
+  lang: Lang;
+  projects: CollectionEntry<'projects'>[];
+}
+const { lang, projects } = Astro.props;
+const t = ui[lang].projects;
+const r = routes[lang];
+
+const growing = projects.filter((p) => p.data.status !== 'semilla');
+const featured = growing.find((p) => p.data.featured) ?? growing[0];
+const others = growing.filter((p) => p !== featured);
+const seeds = projects.filter((p) => p.data.status === 'semilla');
+const color = (p: CollectionEntry<'projects'>) => projectColors[p.data.color];
 ---
 
-{
-  PROJECTS.map(({ image, title, description, tags, github, link }) => (
-    <article class="mb-8">
-      <img
-        class="rounded-xl shadow-xl mb-4"
-        src={image}
-        alt={`Captura de pantalla del proyecto ${title}`}
-      />
-      
-      <h3 class="text-2xl font-semibold text-yellow-800 dark:text-yellow-200 mb-2">
-        {title}
-      </h3>
+<section id="proyectos" class="wrap">
+  <div class="head">
+    <h2 class="h-section">{t.title}</h2>
+    <p class="section-intro">{t.intro}</p>
+  </div>
 
-      <ul class="flex gap-x-2 flex-row mb-4">
-        {tags.map((tag) => (
-          <li>
-            <span class={`flex gap-x-2 rounded-full text-xs ${tag.class} py-1 px-2`}>
-              <tag.icon class="size-4" />
-              {tag.name}
-            </span>
-          </li>
-        ))}
-      </ul>
+  {
+    featured && (
+      <a class="zone feature" href={r.project(featured.data.path)}>
+        {featured.data.cover && (
+          <figure class="fig">
+            <Image src={featured.data.cover} alt={featured.data.coverAlt ?? ''} class="thumb" width={560} height={300} />
+            {featured.data.status !== 'terminado' && <figcaption>{t.sketch}</figcaption>}
+          </figure>
+        )}
+        <div class="body">
+          <h3>{featured.data.title}</h3>
+          <p class="meta" style={`color:${color(featured).text}`}>
+            {featured.data.meta}
+          </p>
+          <p class="summary">{featured.data.summary}</p>
+          <StageProgress
+            stage={featured.data.stage}
+            stages={featured.data.stages}
+            label={t.progress(featured.data.stage + 1, featured.data.stages[featured.data.stage])}
+          />
+        </div>
+      </a>
+    )
+  }
 
-      <p class="text-lg mb-4 text-pretty">{description}</p>
+  <div class="row">
+    {
+      others.map((p) => (
+        <a class="zone card" href={r.project(p.data.path)}>
+          {p.data.cover && (
+            <figure class="fig">
+              <Image src={p.data.cover} alt={p.data.coverAlt ?? ''} class="thumb" width={560} height={300} />
+              {p.data.status !== 'terminado' && <figcaption>{t.sketch}</figcaption>}
+            </figure>
+          )}
+          <h3>{p.data.title}</h3>
+          <p class="summary">{p.data.summary}</p>
+          <p class="meta" style={`color:${color(p).text}`}>
+            {p.data.code} · {p.data.tag} · {t.stageOf(p.data.stage + 1)}
+          </p>
+        </a>
+      ))
+    }
+    {
+      seeds.length > 0 && (
+        <div class="seeds">
+          <h3>{t.seedsTitle}</h3>
+          <p class="seeds-intro">{t.seedsIntro}</p>
+          <ul>
+            {seeds.map((p) => (
+              <li>
+                <span class="ring" aria-hidden="true" />
+                <div>
+                  <h4>{p.data.title}</h4>
+                  <p class="seed-text">{p.data.summary}</p>
+                  <p class="meta" style={`color:${color(p).text}`}>
+                    {p.data.code} · {p.data.tag} · {t.seed}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>
 
-      <footer class="flex gap-x-4 items-center">
-        <SocialPill href={github}>
-          <GitHubIcon class="size-4 md:size-6" />
-          GitHub
-        </SocialPill>
-        
-        <SocialPill href={link}>
-          <svg 
-            class="size-4 md:size-6"
-            xmlns="http://www.w3.org/2000/svg" 
-            viewBox="0 0 24 24"
-            stroke-width="2"
-            stroke="currentColor"
-            fill="none"
-          >
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-            <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
-            <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" />
-          </svg>
-          Preview
-        </SocialPill>
-      </footer>
-    </article>
-  ))
-}
+<style>
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+  .head .section-intro {
+    max-width: 50ch;
+  }
+  .feature {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 32px;
+    align-items: center;
+    padding: 24px;
+  }
+  .fig {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  figcaption {
+    font: 300 12px var(--font-sans);
+    color: var(--color-ink-4);
+  }
+  .thumb {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    background: var(--color-panel);
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .feature h3 {
+    margin: 0;
+    font: 200 40px/1.05 var(--font-display);
+    color: var(--color-bloom);
+  }
+  .feature .meta {
+    font-size: 13px;
+  }
+  .summary {
+    margin: 0;
+    max-width: 52ch;
+    font: 300 17px/1.7 var(--font-sans);
+    color: var(--color-ink-2);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 20px;
+    margin-top: 20px;
+    align-items: start;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+  }
+  .card .thumb {
+    border-radius: 14px;
+  }
+  .card h3,
+  .seeds h3 {
+    margin: 0;
+    font: 200 30px/1.1 var(--font-display);
+    color: var(--color-bloom);
+  }
+  .card .summary {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .seeds {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 4px;
+  }
+  .seeds h3 {
+    margin-bottom: 10px;
+  }
+  .seeds-intro {
+    margin: 0 0 18px;
+    font: 300 15px/1.6 var(--font-sans);
+    color: var(--color-ink-3);
+  }
+  .seeds ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--color-veil);
+  }
+  .seeds li {
+    padding: 18px 0;
+    border-top: 1px solid var(--color-veil);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .seeds .ring {
+    color: var(--color-ink-4);
+    width: 18px;
+    height: 18px;
+    margin-top: 4px;
+  }
+  .seeds li > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  h4 {
+    margin: 0;
+    font: 400 17px var(--font-sans);
+    color: var(--color-ink);
+  }
+  .seed-text {
+    margin: 0;
+    font: 300 14px/1.6 var(--font-sans);
+    color: var(--color-ink-3);
+  }
+  @media (max-width: 767px) {
+    .feature,
+    .card {
+      padding: 14px;
+      gap: 12px;
+      border-radius: 22px;
+    }
+    .feature h3,
+    .card h3 {
+      font-size: 28px;
+    }
+  }
+</style>

@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import RailVein from './RailVein.astro';
+import HeroBloom from './HeroBloom.astro';
+import Projects from './Projects.astro';
+import LearningPath from './LearningPath.astro';
+import SkillMap from './SkillMap.astro';
+import EducationAbout from './EducationAbout.astro';
+import Contact from './Contact.astro';
+import Footer from './Footer.astro';
+import RootDivider from './RootDivider.astro';
+import { ui, routes, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;
+const projects = (await getCollection('projects', (p) => p.id.startsWith(`${lang}/`))).sort(byOrder);
+const skills = (await getCollection('skills')).sort(byOrder);
+const education = (await getCollection('education')).sort(byOrder);
+const certifications = (await getCollection('certifications')).sort(byOrder);
+
+const active = projects.filter((p) => p.data.status !== 'semilla').length;
+const seeds = projects.filter((p) => p.data.status === 'semilla').length;
+const rooted = skills.filter((s) => s.data.state === 'arraigado').length;
+const growing = skills.filter((s) => s.data.state === 'creciendo').length;
+const peeks: Record<string, string> = {
+  inicio: t.peek.inicio,
+  proyectos: t.peek.projects(active, seeds),
+  ruta: t.peek.ruta(rooted, growing),
+  habilidades: t.peek.habilidades,
+  formacion: t.peek.formacion,
+  contacto: t.peek.contacto,
+};
+const alternate = { es: routes.es.home, en: routes.en.home };
+---
+
+<Layout lang={lang} alternate={alternate}>
+  <div class="page">
+    <RailVein lang={lang} peeks={peeks} alternate={alternate} />
+    <main id="contenido" tabindex="-1">
+      <HeroBloom lang={lang} projects={projects} />
+      <RootDivider />
+      <Projects lang={lang} projects={projects} />
+      <RootDivider flip />
+      <LearningPath lang={lang} skills={skills} />
+      <SkillMap lang={lang} />
+      <RootDivider />
+      <EducationAbout lang={lang} education={education} certifications={certifications} />
+      <RootDivider flip />
+      <Contact lang={lang} />
+      <Footer lang={lang} />
+    </main>
+  </div>
+</Layout>
+
+<style>
+  .page {
+    width: 100%;
+    min-height: 100vh;
+    background: radial-gradient(1100px 760px at 70% 18%, var(--color-mire) 0%, var(--color-loam) 62%) no-repeat;
+    display: flex;
+    align-items: stretch;
+  }
+  main {
+    flex: 1 1 auto;
+    min-width: 0;
+    outline: none;
+  }
+  @media (max-width: 1023px) {
+    .page {
+      display: block;
+      background: radial-gradient(420px 520px at 60% 22%, var(--color-mire) 0%, var(--color-loam) 70%) no-repeat;
+    }
+  }
+</style>

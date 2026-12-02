@@ -1,86 +1,84 @@
 ---
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import "@fontsource-variable/onest";
+import '@fontsource/josefin-sans/latin-100.css';
+import '@fontsource/josefin-sans/latin-200.css';
+import '@fontsource/josefin-sans/latin-300.css';
+import '@fontsource/sora/latin-300.css';
+import '@fontsource/sora/latin-400.css';
+import josefin100 from '@fontsource/josefin-sans/files/josefin-sans-latin-100-normal.woff2?url';
+import sora300 from '@fontsource/sora/files/sora-latin-300-normal.woff2?url';
+import '../styles/global.css';
+import { ui, type Lang } from '../i18n/ui';
 
 interface Props {
-  title: string;
-  description: string;
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** Ruta equivalente en el otro idioma, para hreflang y el cambio ES/EN. */
+  alternate: { es: string; en: string };
+  noindex?: boolean;
 }
 
-const { description, title } = Astro.props;
+const { lang, alternate, noindex = false } = Astro.props;
+const t = ui[lang];
+const title = Astro.props.title ?? t.title;
+const description = Astro.props.description ?? t.description;
+const site = Astro.site ?? new URL('https://andresmorenodev.netlify.app');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL('/og.png', site).href;
 ---
 
 <!doctype html>
-<html>
+<html lang={lang === 'es' ? 'es-CO' : 'en'}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
-    <meta name="author" content="Andres Moreno" />
-    <meta
-      name="keywords"
-      content="Desarrollador Web, Ingenieria de sistemas, HTML, CSS, JavaScript, React, Next.js, TailwindCSS"
-    />
-    <meta name="tittle" content={title} />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Andrés Moreno" />
+    <meta name="theme-color" content="#0B0C0F" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es-CO" href={new URL(alternate.es, site).href} />
+    <link rel="alternate" hreflang="en" href={new URL(alternate.en, site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alternate.es, site).href} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Andrés Moreno" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={josefin100} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sora300} as="font" type="font/woff2" crossorigin />
+    <meta name="generator" content={Astro.generator} />
   </head>
   <body>
-    <div
-      class="fixed inset-0 -z-10 min-h-screen w-full overflow-hidden transition-all duration-300
-  dark:bg-neutral-950 dark:bg-[radial-gradient(125%_125%_at_50%_10%,#000_40%,#63e_100%)]
-  bg-white bg-[radial-gradient(125%_125%_at_50%_10%,#fff_40%,#63e_100%)]"
-    >
-    </div>
-    <Header />
+    <a class="skip sr-only-focusable" href="#contenido">{t.skip}</a>
     <slot />
-    <Footer />
   </body>
 </html>
-<script is:inline>
-  const theme = (() => {
-    if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
-      return localStorage.getItem("theme");
-    }
-    if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    }
-    return "light";
-  })();
 
-  if (theme === "light") {
-    document.documentElement.classList.remove("dark");
-  } else {
-    document.documentElement.classList.add("dark");
-  }
-  window.localStorage.setItem("theme", theme);
-</script>
-
-<style is:global>
-  :root {
-    color-scheme: light dark;
-  }
-
-  html {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-    font-family: "Onest Variable", system-ui, sans-serif;
-    scroll-behavior: smooth;
-  }
-
-  body {
-    display: flex;
-    background: #050505;
-    flex-direction: column;
-    min-height: 100vh;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
+<style>
+  .skip {
+    position: fixed;
+    left: 16px;
+    top: 16px;
+    z-index: 50;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--color-bloom);
+    color: var(--color-loam);
+    font: 400 14px var(--font-sans);
   }
 </style>
