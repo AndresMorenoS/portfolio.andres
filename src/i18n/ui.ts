@@ -53,8 +53,8 @@ export const ui = {
       h1em: 'iluminan',
       h1b: ' cuando les preguntas.',
       lede:
-        'Soy Andrés Moreno. Analizo datos con Python, Pandas, SQL y Excel, y estoy aprendiendo machine learning y a usar agentes de IA para analizar datos. Vengo de las redes, así que entiendo de dónde salen muchos de los datos.',
-      ledeShort: 'Analizo datos con Python, Pandas, SQL y Excel, y estoy aprendiendo machine learning y agentes de IA. Vengo de las redes.',
+        'Soy Andrés Moreno. Analizo datos con Python, Pandas, SQL y Excel, y estoy aprendiendo machine learning y a usar agentes de IA para analizar datos.',
+      ledeShort: 'Analizo datos con Python, Pandas, SQL y Excel, y estoy aprendiendo machine learning y agentes de IA.',
       ctaProjects: 'Ver proyectos',
       ctaCv: 'Descargar CV',
       ctaWrite: 'Escríbeme',
@@ -100,7 +100,7 @@ export const ui = {
     education: { title: 'Formación', inProgress: 'en curso' },
     about: {
       title: 'Del colegio técnico a los datos',
-      text: 'Empecé a programar en la ETITC con Java y C++. En la universidad descubrí que lo que más me gusta es hacerles preguntas a los datos, y las materias de redes me enseñaron de dónde salen muchos de ellos.',
+      text: 'Empecé a programar en la ETITC con Java y C++. En la universidad descubrí que lo que más me gusta es hacerles preguntas a los datos. Fuera de los datos, me apasionan las redes y las matemáticas.',
       photoAlt: 'Retrato de Andrés Moreno',
     },
     contact: {
@@ -179,8 +179,8 @@ export const ui = {
       h1em: 'lights up',
       h1b: ' when you ask it.',
       lede:
-        "I'm Andrés Moreno. I analyse data with Python, Pandas, SQL and Excel, and I'm learning machine learning and how to use AI agents to analyse data. I come from networking, so I know where a lot of data comes from.",
-      ledeShort: "I analyse data with Python, Pandas, SQL and Excel, and I'm learning machine learning and AI agents. I come from networking.",
+        "I'm Andrés Moreno. I analyse data with Python, Pandas, SQL and Excel, and I'm learning machine learning and how to use AI agents to analyse data.",
+      ledeShort: "I analyse data with Python, Pandas, SQL and Excel, and I'm learning machine learning and AI agents.",
       ctaProjects: 'See projects',
       ctaCv: 'Download CV',
       ctaWrite: 'Write to me',
@@ -225,7 +225,7 @@ export const ui = {
     education: { title: 'Education', inProgress: 'in progress' },
     about: {
       title: 'From technical school to data',
-      text: 'I started programming at ETITC with Java and C++. At university I found that what I enjoy most is asking data questions, and my networking courses taught me where a lot of it comes from.',
+      text: 'I started programming at ETITC with Java and C++. At university I found that what I enjoy most is asking data questions. Beyond data, I am passionate about networking and mathematics.',
       photoAlt: 'Portrait of Andrés Moreno',
     },
     contact: {

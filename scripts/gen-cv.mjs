@@ -26,7 +26,7 @@ const cv = {
     role: 'Data Analyst Jr',
     sections: [
       ['Perfil', [
-        'Estudiante de Ingeniería de Sistemas que busca prácticas o un primer rol junior como analista de datos. Analizo datos con Python, Pandas, SQL y Excel, y estoy aprendiendo machine learning. Mi base en redes me ayuda a entender datos que vienen de infraestructura, como tráfico de red y logs.',
+        'Estudiante de Ingeniería de Sistemas que busca prácticas o un primer rol junior como analista de datos. Analizo datos con Python, Pandas, SQL y Excel, y estoy aprendiendo machine learning.',
       ]],
       ['Habilidades', [
         '<b>En uso:</b> Python (Pandas, NumPy), SQL (MySQL, SQLite), Excel intermedio/avanzado, estadística aplicada, Git y GitHub, Java y C++, redes.',
@@ -50,7 +50,7 @@ const cv = {
     role: 'Junior Data Analyst',
     sections: [
       ['Profile', [
-        'Systems Engineering student looking for an internship or a first junior data analyst role. I analyse data with Python, Pandas, SQL and Excel, and I am learning machine learning. My networking background helps me understand data that comes from infrastructure, such as network traffic and logs.',
+        'Systems Engineering student looking for an internship or a first junior data analyst role. I analyse data with Python, Pandas, SQL and Excel, and I am learning machine learning.',
       ]],
       ['Skills', [
         '<b>In use:</b> Python (Pandas, NumPy), SQL (MySQL, SQLite), intermediate/advanced Excel, applied statistics, Git and GitHub, Java and C++, networking.',
