@@ -1,0 +1,150 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ui, type Lang } from '../i18n/ui';
+import { skillIconSvg } from '../lib/skill-icons.mjs';
+
+interface Props {
+  lang: Lang;
+  skills: CollectionEntry<'skills'>[];
+}
+const { lang, skills } = Astro.props;
+const t = ui[lang].path;
+---
+
+<section id="ruta" class="wrap">
+  <h2 class="h-section">{t.title}</h2>
+  <p class="section-intro intro">{t.intro}</p>
+  <ol class="path">
+    {
+      skills.map((s) => {
+        const proof = s.data.proof;
+        const Tag = proof ? 'a' : 'div';
+        return (
+          <li class={s.data.state}>
+            <Tag class="item" {...(proof ? { href: proof } : {})}>
+              <span class:list={['node', s.data.state === 'creciendo' && 'ring spin']} aria-hidden="true">
+                {s.data.state === 'siguiente' ? (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8D9AAD" stroke-width="1.5" stroke-linecap="round">
+                    <rect x="5" y="11" width="14" height="9" rx="2" />
+                    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                  </svg>
+                ) : (
+                  <span class="ico" set:html={skillIconSvg(s.id, 24)} />
+                )}
+              </span>
+              <strong>{s.data.name[lang]}</strong>
+              <span class="state">{t.states[s.data.state]}</span>
+            </Tag>
+          </li>
+        );
+      })
+    }
+  </ol>
+</section>
+
+<style>
+  .intro {
+    margin: 12px 0 40px;
+  }
+  .path {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 116px), 1fr));
+    gap: 28px 8px;
+  }
+  .item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 16px;
+  }
+  .node {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+  }
+  .ico {
+    display: grid;
+    place-items: center;
+    line-height: 0;
+  }
+  .arraigado .node {
+    border: 1.5px solid var(--color-root);
+  }
+  .arraigado .ico {
+    color: var(--color-root);
+    filter: drop-shadow(0 0 4px rgba(182, 255, 176, 0.45));
+  }
+  .creciendo .node {
+    background: rgba(41, 230, 255, 0.08);
+    color: var(--color-spore-cyan-text);
+  }
+  .creciendo .ico {
+    color: var(--color-spore-cyan-text);
+    opacity: 0.8;
+  }
+  .siguiente .node {
+    border: 1px solid var(--color-line-strong);
+  }
+  strong {
+    font: 400 16px var(--font-sans);
+  }
+  .siguiente strong {
+    color: var(--color-ink-3);
+  }
+  .state {
+    font: 300 13px var(--font-sans);
+  }
+  .arraigado .state {
+    color: var(--color-root);
+  }
+  .creciendo .state {
+    color: var(--color-spore-cyan-text);
+  }
+  .siguiente .state {
+    color: var(--color-ink-4);
+  }
+  /* Móvil: ruta compacta sobre una vena vertical */
+  @media (max-width: 767px) {
+    .intro {
+      margin-bottom: 24px;
+    }
+    .path {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-left: 18px;
+      border-left: 1px solid rgba(182, 255, 176, 0.4);
+    }
+    .item {
+      flex-direction: row;
+      text-align: left;
+      gap: 14px;
+      min-height: 44px;
+    }
+    .node {
+      width: 32px;
+      height: 32px;
+    }
+    .ico :global(svg) {
+      width: 16px;
+      height: 16px;
+    }
+    .node svg {
+      width: 14px;
+      height: 14px;
+    }
+    .state {
+      margin-left: auto;
+    }
+  }
+</style>

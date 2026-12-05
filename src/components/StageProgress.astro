@@ -1,0 +1,75 @@
+---
+/** Línea de progreso de 5 etapas: hechas (punto verde), actual (anillo cian punteado), pendientes (contorno). */
+interface Props {
+  stage: number; // etapas completadas
+  stages: string[];
+  label: string;
+}
+const { stage, stages, label } = Astro.props;
+const state = (i: number) => (i < stage ? 'done' : i === stage ? 'now' : 'todo');
+---
+
+<div class="sp">
+  <div class="track" role="img" aria-label={label}>
+    {
+      stages.map((_, i) => (
+        <>
+          {i > 0 && <span class:list={['seg', i <= stage && 'seg-grown']} />}
+          <span class:list={['node', state(i)]} />
+        </>
+      ))
+    }
+  </div>
+  <div class="labels" aria-hidden="true">
+    {stages.map((s, i) => <span class={state(i)}>{s}</span>)}
+  </div>
+</div>
+
+<style>
+  .sp {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .track {
+    display: flex;
+    align-items: center;
+  }
+  .node {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex: none;
+    box-sizing: border-box;
+  }
+  .node.done {
+    background: var(--color-root);
+  }
+  .node.now {
+    border: 1.5px dashed var(--color-spore-cyan-text);
+  }
+  .node.todo {
+    border: 1px solid var(--color-line-strong);
+  }
+  .seg {
+    flex: 1;
+    height: 1px;
+    background: var(--color-line-strong);
+  }
+  .seg-grown {
+    background: linear-gradient(90deg, var(--color-root), var(--color-line-strong));
+  }
+  .labels {
+    display: flex;
+    justify-content: space-between;
+    font: 300 12px var(--font-sans);
+    color: var(--color-ink-3);
+  }
+  .labels .done {
+    color: var(--color-root);
+  }
+  .labels .now {
+    color: var(--color-spore-cyan-text);
+  }
+</style>

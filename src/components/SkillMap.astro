@@ -1,0 +1,88 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+import mapSvg from '../assets/sotobosque/u-map.svg?raw';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang].map;
+// El SVG trae los rótulos en español; en inglés se traducen los que cambian.
+const labels: Record<string, string> = lang === 'en' ? { Estadística: 'Statistics', Redes: 'Networking', 'LLMs y agentes': 'LLMs and agents' } : {};
+let svg = mapSvg.replace(/aria-label="[^"]*"/, `aria-label="${t.alt}"`);
+for (const [es, en] of Object.entries(labels)) svg = svg.split(`>${es}<`).join(`>${en}<`);
+---
+
+<section id="habilidades" class="wrap">
+  <h2 class="h-section">{t.title}</h2>
+  <p class="section-intro intro">{t.intro}</p>
+  <div class="frame">
+    <div class="map" set:html={svg} />
+  </div>
+</section>
+
+<style>
+  .intro {
+    margin: 12px 0 28px;
+  }
+  .frame {
+    border: 1px solid var(--color-line);
+    border-radius: 28px;
+    padding: 12px;
+    background: #090a0d;
+  }
+  .map :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .map :global(text) {
+    font-family: var(--font-sans);
+  }
+  /* El rótulo del extremo derecho crece hacia la izquierda para no salirse. */
+  .map :global(text[x="1114"]) {
+    text-anchor: end;
+    transform: translateX(-48px);
+  }
+  /* Los destellos de las estrellas titilan despacio y desfasados. */
+  .map :global(.star) {
+    animation: twinkle 5s ease-in-out infinite;
+    animation-delay: var(--d);
+  }
+  @keyframes twinkle {
+    50% {
+      opacity: 0.3;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .map :global(.star) {
+      animation: none;
+    }
+  }
+  @media (max-width: 767px) {
+    .frame {
+      border-radius: 20px;
+      padding: 8px;
+    }
+    /* En móvil el mapa se ve entero; sus rótulos crecen para seguir legibles. */
+    .map :global(text) {
+      font-size: 34px;
+    }
+    /* Los rótulos del borde derecho se reubican para no salirse del marco. */
+    .map :global(text[x="924"]),
+    .map :global(text[x="1044"]) {
+      text-anchor: middle;
+      transform: translate(-24px, 62px);
+    }
+    /* Los logos crecen con los rótulos para seguir reconociéndose. */
+    .map :global(.ico) {
+      transform-box: fill-box;
+      transform-origin: center;
+      scale: 1.7;
+    }
+    .map :global(text) {
+      translate: 14px 0;
+    }
+
+  }
+</style>

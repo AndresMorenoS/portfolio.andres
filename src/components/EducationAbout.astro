@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { ui, type Lang } from '../i18n/ui';
+import photo from '../images/sobremi.jpg';
+
+interface Props {
+  lang: Lang;
+  education: CollectionEntry<'education'>[];
+  certifications: CollectionEntry<'certifications'>[];
+}
+const { lang, education, certifications } = Astro.props;
+const t = ui[lang];
+---
+
+<section id="formacion" class="wrap grid">
+  <div class="edu">
+    <h2 class="h-section">{t.education.title}</h2>
+    <ul>
+      {
+        education.map((e) => (
+          <li>
+            <h3>{e.data.title[lang]}</h3>
+            <p>{e.data.detail[lang]}</p>
+          </li>
+        ))
+      }
+      {
+        certifications.map((c) => (
+          <li>
+            <h3>{c.data.title[lang]}</h3>
+            <p class:list={[c.data.status === 'en-curso' && 'live']}>
+              {c.data.issuer}
+              {c.data.status === 'en-curso' ? ` · ${t.education.inProgress}` : ''}
+              {c.data.verifyUrl && (
+                <>
+                  {' · '}
+                  <a href={c.data.verifyUrl}>{lang === 'es' ? 'verificar' : 'verify'}</a>
+                </>
+              )}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="about">
+    <Image src={photo} alt={t.about.photoAlt} widths={[360, 720]} sizes="(max-width: 767px) 100vw, 360px" class="photo" loading="lazy" />
+    <h2 class="about-title">{t.about.title}</h2>
+    <p>{t.about.text}</p>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+    gap: 56px;
+  }
+  .edu .h-section {
+    margin-bottom: 28px;
+    font-size: clamp(44px, 4.4vw, 64px);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--color-veil);
+  }
+  li {
+    padding: 22px 0;
+    border-top: 1px solid var(--color-veil);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  h3 {
+    margin: 0;
+    font: 400 19px var(--font-sans);
+  }
+  li p {
+    margin: 0;
+    font: 300 15px/1.6 var(--font-sans);
+    color: var(--color-ink-2);
+  }
+  li p.live {
+    color: var(--color-spore-cyan-text);
+  }
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .photo {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 28px;
+    border: 1px solid var(--color-line);
+  }
+  .about-title {
+    margin: 0;
+    font: 200 34px/1.15 var(--font-display);
+    color: var(--color-bloom);
+  }
+  .about p {
+    margin: 0;
+    max-width: 54ch;
+    font: 300 17px/1.75 var(--font-sans);
+    color: var(--color-ink-2);
+  }
+</style>

@@ -1,0 +1,457 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  peeks: Record<string, string>;
+  alternate: { es: string; en: string };
+}
+const { lang, peeks, alternate } = Astro.props;
+const t = ui[lang];
+const items = t.nav.items;
+---
+
+<aside class="rail" data-rail>
+  <canvas aria-hidden="true"></canvas>
+  <a class="name" href="#inicio">
+    <span class="name-text">Andrés<br />Moreno</span>
+    <span class="name-role">{t.role}</span>
+  </a>
+  <nav aria-label={t.nav.label}>
+    {
+      items.map((it) => (
+        <a href={`#${it.id}`} data-node>
+          <span class="dot" aria-hidden="true" />
+          {it.label}
+          <span class="peek" aria-hidden="true">
+            {peeks[it.id]}
+          </span>
+        </a>
+      ))
+    }
+  </nav>
+  <div class="foot">
+    <p class="avail"><span class="ring beat" aria-hidden="true"><i></i></span>{t.available}</p>
+    <p class="place">{t.place}<br />4.71° N · 74.07° W</p>
+    <div class="lang" role="group" aria-label={t.langSwitch}>
+      <a href={alternate.es} lang="es" hreflang="es" aria-current={lang === 'es' ? 'true' : undefined}>ES</a>
+      <a href={alternate.en} lang="en" hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+    </div>
+  </div>
+</aside>
+
+<header class="mhead">
+  <div class="mbar">
+    <a class="mname" href="#inicio">
+      <span>Andrés Moreno</span>
+      <span class="mrole">{t.role}</span>
+    </a>
+    <div class="mactions">
+      <a
+        class="mbtn"
+        href={lang === 'es' ? alternate.en : alternate.es}
+        lang={lang === 'es' ? 'en' : 'es'}
+        hreflang={lang === 'es' ? 'en' : 'es'}>{lang === 'es' ? 'EN' : 'ES'}</a
+      >
+      <button
+        class="mbtn"
+        type="button"
+        data-menu-toggle
+        aria-controls="menu-movil"
+        aria-expanded="false"
+        aria-label={t.menuOpen}
+        data-label-open={t.menuOpen}
+        data-label-close={t.menuClose}
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"
+          ><path d="M12 21V11M12 14l-6-5M12 12l6-6M6 9V5M18 6l2-2"></path><circle cx="6" cy="4" r="1.2" fill="currentColor"></circle><circle
+            cx="20"
+            cy="4"
+            r="1.2"
+            fill="currentColor"></circle><circle cx="12" cy="10" r="1.2" fill="currentColor"></circle></svg
+        >
+      </button>
+    </div>
+  </div>
+  <nav class="mvein" aria-label={t.sectionsNav}>
+    <svg aria-hidden="true" class="mvein-line" viewBox="0 0 350 44" preserveAspectRatio="none" fill="none"
+      ><path d="M6 22 Q 40 16 76 22 T 146 22 T 216 22 T 286 22 T 344 22" stroke="#B6FFB0" stroke-opacity=".45"></path><path
+        d="M40 20l-6-9M110 23l7 8M180 21l-5-8M250 23l6 9M300 21l5-8"
+        stroke="#B6FFB0"
+        stroke-opacity=".3"
+        stroke-linecap="round"></path></svg
+    >
+    <span class="mpulse" aria-hidden="true"></span>
+    {
+      items.map((it) => (
+        <a href={`#${it.id}`} data-node aria-label={it.label}>
+          <span class="mdot" aria-hidden="true" />
+        </a>
+      ))
+    }
+  </nav>
+  <div id="menu-movil" class="mmenu">
+    <nav aria-label={t.nav.label}>
+      <ol>
+        {
+          items.map((it) => (
+            <li>
+              <a href={`#${it.id}`}>
+                <span class="mdot" aria-hidden="true" />
+                <span>{it.label}</span>
+                <span class="mpeek">{peeks[it.id]}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { startRail } from '../scripts/rail';
+  import { startNav, startMenu } from '../scripts/nav';
+  startNav();
+  startMenu();
+  const aside = document.querySelector<HTMLElement>('[data-rail]');
+  if (aside) startRail(aside);
+</script>
+
+<style>
+  /* ---------- Escritorio: vena viva ---------- */
+  .rail {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    max-height: 1000px;
+    align-self: flex-start;
+    z-index: 5;
+    flex: 0 0 228px;
+    padding: 36px 20px 32px 30px;
+    border-right: 1px solid var(--color-veil);
+    display: flex;
+    flex-direction: column;
+    gap: 52px;
+    box-sizing: border-box;
+  }
+  .rail canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .name {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--color-bloom);
+    text-decoration: none;
+    border-radius: 12px;
+  }
+  .name-text {
+    font: 300 32px/1.02 var(--font-display);
+    letter-spacing: 0.04em;
+  }
+  .name-role {
+    margin-top: 8px;
+    font: 400 13px var(--font-sans);
+    color: var(--color-root);
+  }
+  .rail nav {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .rail nav a {
+    position: relative;
+    color: var(--color-ink-3);
+    text-decoration: none;
+    font: 400 15px var(--font-sans);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 44px;
+    transition: color 0.4s var(--ease-out-soft);
+  }
+  .rail nav a:hover,
+  .rail nav a:global(.on) {
+    color: var(--color-bloom);
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    flex: none;
+    border-radius: 50%;
+    border: 1px solid var(--color-ink-4);
+    background: var(--color-loam);
+    transition:
+      background 0.4s,
+      border-color 0.4s,
+      transform 0.4s var(--ease-out-soft);
+  }
+  .rail nav a:hover .dot {
+    border-color: var(--color-spore-cyan-text);
+    transform: scale(1.15);
+  }
+  .rail nav a:global(.on) .dot {
+    background: var(--color-bloom);
+    border-color: var(--color-bloom);
+  }
+  .peek {
+    position: absolute;
+    left: calc(100% + 26px);
+    white-space: nowrap;
+    padding: 8px 14px;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-panel);
+    font: 300 13px var(--font-sans);
+    color: var(--color-ink-2);
+    opacity: 0;
+    transform: translateX(-8px);
+    pointer-events: none;
+    transition:
+      opacity 0.35s,
+      transform 0.45s var(--ease-out-soft);
+  }
+  .rail nav a:hover .peek,
+  .rail nav a:focus-visible .peek {
+    opacity: 1;
+    transform: none;
+  }
+  .foot {
+    position: relative;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .avail {
+    margin: 0;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font: 400 14px var(--font-sans);
+    color: var(--color-root);
+  }
+  .avail .ring {
+    width: 18px;
+    height: 18px;
+  }
+  .place {
+    margin: 0;
+    font: 300 13px/1.7 var(--font-sans);
+    color: var(--color-ink-4);
+  }
+  .lang {
+    display: flex;
+    gap: 6px;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    padding: 4px;
+    align-self: flex-start;
+  }
+  .lang a {
+    min-height: 36px;
+    min-width: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0 10px;
+    border-radius: 999px;
+    color: var(--color-ink-3);
+    text-decoration: none;
+    font: 400 13px var(--font-sans);
+  }
+  .lang a:hover {
+    color: var(--color-bloom);
+  }
+  .lang a[aria-current] {
+    background: var(--color-bloom);
+    color: var(--color-loam);
+  }
+
+  /* ---------- Móvil: vena horizontal ---------- */
+  .mhead {
+    display: none;
+  }
+  @media (max-width: 1023px) {
+    .rail {
+      display: none;
+    }
+    .mhead {
+      display: block;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 12, 15, 0.94);
+      border-bottom: 1px solid var(--color-veil);
+    }
+  }
+  .mbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px 4px;
+  }
+  .mname {
+    display: flex;
+    flex-direction: column;
+    color: var(--color-bloom);
+    text-decoration: none;
+    font: 300 24px/1 var(--font-display);
+    letter-spacing: 0.03em;
+    border-radius: 8px;
+  }
+  .mrole {
+    margin-top: 4px;
+    font: 400 12px var(--font-sans);
+    letter-spacing: 0;
+    color: var(--color-root);
+  }
+  .mactions {
+    display: flex;
+    gap: 8px;
+  }
+  .mbtn {
+    min-width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-ink);
+    font: 300 13px var(--font-sans);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .mbtn[aria-expanded='true'] {
+    border-color: var(--color-root);
+    color: var(--color-root);
+  }
+  .mvein {
+    position: relative;
+    margin: 0 20px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mvein-line {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .mpulse {
+    position: absolute;
+    left: 8px;
+    top: 19px;
+    width: 22px;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, rgba(41, 230, 255, 0), #e6fcff);
+    animation: travel 3.4s var(--ease-out-soft) infinite;
+  }
+  @keyframes travel {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    80% {
+      transform: translateX(calc(100vw - 80px));
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(calc(100vw - 80px));
+      opacity: 0;
+    }
+  }
+  .mvein a {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+  }
+  .mdot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid var(--color-ink-4);
+    background: var(--color-loam);
+    flex: none;
+    transition:
+      background 0.4s,
+      box-shadow 0.4s;
+  }
+  .mvein a:global(.on) .mdot {
+    background: var(--color-bloom);
+    border-color: var(--color-bloom);
+    box-shadow:
+      0 0 0 4px var(--color-loam),
+      0 0 0 5px rgba(246, 248, 250, 0.5);
+  }
+  .mmenu {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s var(--ease-out-soft);
+  }
+  .mmenu[data-open] {
+    grid-template-rows: 1fr;
+  }
+  .mmenu > nav {
+    overflow: hidden;
+  }
+  .mmenu ol {
+    list-style: none;
+    margin: 0 20px;
+    padding: 8px 0 16px 5px;
+  }
+  .mmenu li a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 48px;
+    padding-left: 18px;
+    border-left: 1px solid rgba(182, 255, 176, 0.4);
+    color: var(--color-ink);
+    text-decoration: none;
+    font: 400 16px var(--font-sans);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.6s var(--ease-out-soft);
+  }
+  .mmenu[data-open] li a {
+    clip-path: inset(0 0 0 0);
+  }
+  .mmenu[data-open] li:nth-child(2) a {
+    transition-delay: 0.04s;
+  }
+  .mmenu[data-open] li:nth-child(3) a {
+    transition-delay: 0.08s;
+  }
+  .mmenu[data-open] li:nth-child(4) a {
+    transition-delay: 0.12s;
+  }
+  .mmenu[data-open] li:nth-child(5) a {
+    transition-delay: 0.16s;
+  }
+  .mmenu[data-open] li:nth-child(6) a {
+    transition-delay: 0.2s;
+  }
+  .mmenu .mdot {
+    margin-left: -24.5px;
+  }
+  .mpeek {
+    margin-left: auto;
+    font: 300 13px var(--font-sans);
+    color: var(--color-ink-3);
+  }
+</style>
