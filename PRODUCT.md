@@ -21,7 +21,7 @@ A data analyst with a systems/networking engineering base: he can analyse data t
 - Bilingual: Spanish default (`/`), English (`/en`).
 - Contact via Netlify Forms + email (the Outlook address is the only official one).
 - Downloadable one-page ATS CV, ES and EN.
-- **Launch gate:** the redesign is not merged to `main` nor deployed until project E-01 is finished with a real chart.
+- **Launch policy (changed 2026-12-05):** the redesign ships now, before any project is finished, and says honestly that it is under construction: projects show their real stage, charts are labelled as illustrative sketches, and the footer says the portfolio is being built. Each project swaps its sketch for a real chart when it is finished.
 
 ## Capabilities and Constraints
 - Real skills, in measured language ("uses Pandas for exploratory analysis", never "masters Python"):

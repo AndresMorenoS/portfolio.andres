@@ -1,6 +1,6 @@
 # E-01 · Cómo se mueve Bogotá
 
-> **Es la compuerta de lanzamiento:** el rediseño del portafolio no sale a producción hasta que este proyecto esté terminado.
+> **Primer proyecto por terminar:** el portafolio ya se publica como "en construcción"; este proyecto es el primero que debe cambiar su boceto por un gráfico real.
 
 **Pregunta:** ¿En qué horas y localidades se concentran los viajes, y qué le diría eso a quien planea el transporte?
 **Tipo:** análisis exploratorio + dashboard.

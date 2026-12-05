@@ -118,7 +118,11 @@ export const ui = {
       send: 'Enviar mensaje',
       honeypot: 'No llenes este campo si eres humano',
     },
-    footer: { made: 'Hecho con Astro', source: 'Código fuente' },
+    footer: {
+      wip: 'Portafolio en construcción: los proyectos se publican a medida que avanzan.',
+      made: 'Hecho con Astro',
+      source: 'Código fuente',
+    },
     case: {
       back: 'Volver al sotobosque',
       band: 'Brote en crecimiento. Esta página se completa con resultados reales al terminar; nada de abajo es todavía una medición.',
@@ -243,7 +247,11 @@ export const ui = {
       send: 'Send message',
       honeypot: "Don't fill this in if you're human",
     },
-    footer: { made: 'Built with Astro', source: 'Source code' },
+    footer: {
+      wip: 'Portfolio under construction: projects are published as they progress.',
+      made: 'Built with Astro',
+      source: 'Source code',
+    },
     case: {
       back: 'Back to the understory',
       band: 'Still growing. This page fills in with real results when finished; nothing below is a measurement yet.',
